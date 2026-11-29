@@ -52,6 +52,74 @@ HOST_SUBNETS: dict[str, str] = {
     "user4": "user",
 }
 
+HOST_PROFILES: dict[str, dict[str, str]] = {
+    "user0": {
+        "role_fr": "Poste Compromis Initial",
+        "role_en": "Initial Breach Workstation",
+        "criticality": "low",
+    },
+    "user1": {
+        "role_fr": "Poste Employé 1",
+        "role_en": "Employee Workstation 1",
+        "criticality": "low",
+    },
+    "user2": {
+        "role_fr": "Poste Employé 2",
+        "role_en": "Employee Workstation 2",
+        "criticality": "low",
+    },
+    "user3": {
+        "role_fr": "Poste Employé 3",
+        "role_en": "Employee Workstation 3",
+        "criticality": "low",
+    },
+    "user4": {
+        "role_fr": "Poste Employé 4",
+        "role_en": "Employee Workstation 4",
+        "criticality": "low",
+    },
+    "def": {
+        "role_fr": "Contrôleur Défense",
+        "role_en": "Defense Controller",
+        "criticality": "medium",
+    },
+    "ent0": {
+        "role_fr": "Serveur Applicatif 0",
+        "role_en": "Application Server 0",
+        "criticality": "high",
+    },
+    "ent1": {
+        "role_fr": "Serveur Applicatif 1",
+        "role_en": "Application Server 1",
+        "criticality": "high",
+    },
+    "ent2": {
+        "role_fr": "Passerelle Production",
+        "role_en": "Production Gateway",
+        "criticality": "high",
+    },
+    "ophost0": {
+        "role_fr": "Station Opérationnelle 0",
+        "role_en": "Operations Host 0",
+        "criticality": "medium",
+    },
+    "ophost1": {
+        "role_fr": "Station Opérationnelle 1",
+        "role_en": "Operations Host 1",
+        "criticality": "medium",
+    },
+    "ophost2": {
+        "role_fr": "Station Opérationnelle 2",
+        "role_en": "Operations Host 2",
+        "criticality": "medium",
+    },
+    "opserv": {
+        "role_fr": "Serveur Production Critique",
+        "role_en": "Critical Operations Server",
+        "criticality": "critical",
+    },
+}
+
 TOPOLOGY_LINKS: tuple[dict[str, str], ...] = (
     {"source": "user1", "target": "ent0", "kind": "uplink"},
     {"source": "user2", "target": "ent0", "kind": "uplink"},
@@ -159,6 +227,157 @@ def discover_checkpoints(
     return {"blue": blue_entries, "red": red_entries}
 
 
+def _find_checkpoint_path(
+    entries: list[dict[str, Any]],
+    preferred_name: str,
+) -> str | None:
+    for item in entries:
+        if item["id"] == preferred_name:
+            return str(item["path"])
+    return str(entries[0]["path"]) if entries else None
+
+
+def build_executive_presets(discovered: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Build curated executive demonstration presets adapted to discovered checkpoints."""
+    blue_ckpts = discovered["blue"]
+    has_blue_ppo = len(blue_ckpts) > 0
+    base_ppo_ckpt = _find_checkpoint_path(blue_ckpts, "ppo_cage2_baseline_seed42.zip")
+    cost4_ppo_ckpt = _find_checkpoint_path(blue_ckpts, "ppo_cage2_cost_4p00_seed42.zip")
+
+    return [
+        {
+            "id": "balanced_ppo",
+            "title_fr": "1. IA PPO Équilibrée",
+            "title_en": "1. Balanced PPO AI",
+            "tag_fr": "Recommandé",
+            "tag_en": "Recommended",
+            "summary_fr": (
+                "Protection autonome entraînée contre B-Line : maintient le serveur critique "
+                "en ligne avec deux fois moins de restaurations qu'une règle rigide."
+            ),
+            "summary_en": (
+                "Autonomous policy trained against B-Line: protects the critical server "
+                "with half as many disruptive restores as fixed rules."
+            ),
+            "config": {
+                "blue_agent": "ppo" if has_blue_ppo else "rule_react_decoy",
+                "checkpoint_path": base_ppo_ckpt if has_blue_ppo else None,
+                "red_agent": "bline",
+                "attacker_checkpoint": None,
+                "restore_cost": 1.0,
+                "episode_length": 100,
+                "remove_bugs": True,
+                "seed": 42,
+                "deterministic": True,
+            },
+        },
+        {
+            "id": "frugal_cost4",
+            "title_fr": "2. Budget Restreint",
+            "title_en": "2. High Restore Cost",
+            "tag_fr": "Coût x4",
+            "tag_en": "Cost x4",
+            "summary_fr": (
+                "Lorsque restaurer un serveur coûte très cher, l'IA adapte sa stratégie et "
+                "déploie massivement des leurres pour préserver la disponibilité."
+            ),
+            "summary_en": (
+                "Under strict budget constraints, PPO shifts from expensive restores to "
+                "proactive decoys while preserving uptime."
+            ),
+            "config": {
+                "blue_agent": "ppo" if has_blue_ppo else "rule_react_decoy",
+                "checkpoint_path": (cost4_ppo_ckpt or base_ppo_ckpt) if has_blue_ppo else None,
+                "red_agent": "bline",
+                "attacker_checkpoint": None,
+                "restore_cost": 4.0,
+                "episode_length": 100,
+                "remove_bugs": True,
+                "seed": 42,
+                "deterministic": True,
+            },
+        },
+        {
+            "id": "unseen_meander",
+            "title_fr": "3. Menace Imprévue",
+            "title_en": "3. Unseen Threat",
+            "tag_fr": "Meander",
+            "tag_en": "Meander",
+            "summary_fr": (
+                "Test de généralisation : le défenseur affronte une attaque méthodique "
+                "sous-réseau par sous-réseau jamais rencontrée à l'entraînement."
+            ),
+            "summary_en": (
+                "Zero-shot generalization stress test: defender faces an exhaustive "
+                "subnet-scanning attacker never seen during training."
+            ),
+            "config": {
+                "blue_agent": "ppo" if has_blue_ppo else "rule_react_decoy",
+                "checkpoint_path": base_ppo_ckpt if has_blue_ppo else None,
+                "red_agent": "meander",
+                "attacker_checkpoint": None,
+                "restore_cost": 1.0,
+                "episode_length": 100,
+                "remove_bugs": True,
+                "seed": 42,
+                "deterministic": True,
+            },
+        },
+        {
+            "id": "no_defense",
+            "title_fr": "4. Sans Défense IA",
+            "title_en": "4. No Defense Baseline",
+            "tag_fr": "Référence",
+            "tag_en": "Baseline",
+            "summary_fr": (
+                "Scénario témoin sans aucune action défensive : montre l'arrêt rapide "
+                "du serveur critique lorsque l'attaquant progresse librement."
+            ),
+            "summary_en": (
+                "Unprotected network reference: demonstrates rapid critical server downtime "
+                "when attackers operate unchallenged."
+            ),
+            "config": {
+                "blue_agent": "sleep",
+                "checkpoint_path": None,
+                "red_agent": "bline",
+                "attacker_checkpoint": None,
+                "restore_cost": 1.0,
+                "episode_length": 100,
+                "remove_bugs": True,
+                "seed": 42,
+                "deterministic": True,
+            },
+        },
+        {
+            "id": "human_duel",
+            "title_fr": "5. Contrôle Humain",
+            "title_en": "5. Manual Control",
+            "tag_fr": "Interactif",
+            "tag_en": "Interactive",
+            "summary_fr": (
+                "Prenez vous-même les commandes : sélectionnez une machine et choisissez "
+                "chaque action défensive face à l'attaquant."
+            ),
+            "summary_en": (
+                "Take direct command: click any host and choose each defensive action "
+                "under partial observability."
+            ),
+            "config": {
+                "blue_agent": "manual",
+                "checkpoint_path": None,
+                "red_agent": "bline",
+                "attacker_checkpoint": None,
+                "restore_cost": 1.0,
+                "episode_length": 100,
+                "remove_bugs": True,
+                "seed": 42,
+                "deterministic": True,
+            },
+        },
+    ]
+
+
 def _decode_red_action(red_action_idx: int, red_action_map: list[str]) -> tuple[str, str]:
     """Decode an integer Red action ID into (category, target)."""
     if 0 <= red_action_idx < len(red_action_map):
@@ -238,6 +457,7 @@ class SimulationSession:
         self.env: MiniCAGEBlueEnv | None = None
         self.blue_agent: Any = None
         self.config: SimulationConfig = SimulationConfig()
+        self._resolved_red_ckpt: Path | None = None
         self._last_obs: np.ndarray | None = None
         self._last_info: dict[str, Any] = {}
         self._cumulative_reward: float = 0.0
@@ -246,6 +466,8 @@ class SimulationSession:
         self._action_counts: Counter[str] = Counter()
         self._history: list[dict[str, Any]] = []
         self._events: list[dict[str, Any]] = []
+        self._baseline_cache: dict[tuple[Any, ...], dict[str, Any]] = {}
+        self._current_reference: dict[str, Any] | None = None
 
         if initial_config is None:
             discovered = discover_checkpoints(self.checkpoints_dir)
@@ -294,13 +516,13 @@ class SimulationSession:
             },
             {
                 "id": "sleep",
-                "label": "Sleep (No-Op)",
+                "label": "Sleep (Sans défense)",
                 "requires_checkpoint": False,
                 "available": True,
             },
             {
                 "id": "manual",
-                "label": "Manual Control (Human)",
+                "label": "Contrôle Manuel (Humain)",
                 "requires_checkpoint": False,
                 "available": True,
             },
@@ -321,6 +543,8 @@ class SimulationSession:
                 "red_agents": red_modes,
                 "blue_checkpoints": discovered["blue"],
                 "red_checkpoints": discovered["red"],
+                "executive_presets": build_executive_presets(discovered),
+                "host_profiles": HOST_PROFILES,
                 "restore_cost_presets": list(COST_PRESETS),
                 "episode_length_presets": [20, 50, 100],
                 "active_config": asdict(self.config),
@@ -421,6 +645,7 @@ class SimulationSession:
 
             self.env = env
             self.blue_agent = agent
+            self._resolved_red_ckpt = resolved_red_ckpt
             self.config = SimulationConfig(
                 blue_agent=blue_norm,
                 checkpoint_path=(
@@ -444,6 +669,84 @@ class SimulationSession:
         except ValueError:
             return str(path).replace("\\", "/")
 
+    def _compute_reference_baseline(self, active_seed: int) -> dict[str, Any]:
+        """Compute cached no-defense (SleepAgent) reference trajectory for the same seed."""
+        cache_key = (
+            self.config.red_agent,
+            self.config.attacker_checkpoint,
+            self.config.restore_cost,
+            self.config.episode_length,
+            self.config.remove_bugs,
+            active_seed,
+        )
+        if cache_key in self._baseline_cache:
+            return self._baseline_cache[cache_key]
+
+        saved_np_state = np.random.get_state()
+        try:
+            ref_env = MiniCAGEBlueEnv(
+                red_agent=self.config.red_agent,
+                restore_cost=self.config.restore_cost,
+                episode_length=self.config.episode_length,
+                remove_bugs=self.config.remove_bugs,
+                seed=active_seed,
+                attacker_checkpoint=self._resolved_red_ckpt,
+            )
+            _, info = ref_env.reset(seed=active_seed)
+            cum_reward = 0.0
+            first_comp: int | None = None
+            history = [
+                {
+                    "step": 0,
+                    "cumulative_reward": 0.0,
+                    "compromised_hosts": int(info.get("compromised_hosts", 0)),
+                    "service_availability": float(info.get("service_availability", 1.0)),
+                    "opserver_impacted": bool(info.get("opserver_impacted", False)),
+                }
+            ]
+
+            for _ in range(self.config.episode_length):
+                _, reward, terminated, truncated, info = ref_env.step(0)
+                cum_reward += float(reward)
+                first_comp = info.get("first_compromise_step")
+                history.append(
+                    {
+                        "step": int(info["step"]),
+                        "cumulative_reward": round(cum_reward, 4),
+                        "compromised_hosts": int(info["compromised_hosts"]),
+                        "service_availability": float(info["service_availability"]),
+                        "opserver_impacted": bool(info["opserver_impacted"]),
+                    }
+                )
+                if terminated or truncated:
+                    break
+
+            step_rows = history[1:]
+            availability_pct = (
+                100.0 * float(np.mean([r["service_availability"] for r in step_rows]))
+                if step_rows
+                else 100.0
+            )
+            mean_comp = (
+                float(np.mean([r["compromised_hosts"] for r in step_rows])) if step_rows else 0.0
+            )
+            result = {
+                "agent": "sleep",
+                "summary": {
+                    "cumulative_reward": round(cum_reward, 2),
+                    "availability_pct": round(availability_pct, 1),
+                    "mean_compromised_hosts": round(mean_comp, 2),
+                    "first_compromise_step": first_comp,
+                },
+                "history": history,
+            }
+            if len(self._baseline_cache) >= 32:
+                self._baseline_cache.clear()
+            self._baseline_cache[cache_key] = result
+            return result
+        finally:
+            np.random.set_state(saved_np_state)
+
     def reset(self, seed: int | None = None) -> dict[str, Any]:
         """Reset the active episode cleanly while preserving configuration."""
         with self._lock:
@@ -462,6 +765,8 @@ class SimulationSession:
                 seed=active_seed,
                 deterministic=self.config.deterministic,
             )
+
+            self._current_reference = self._compute_reference_baseline(active_seed)
 
             obs, info = self.env.reset(seed=active_seed)
             reset_fn = getattr(self.blue_agent, "reset", None)
@@ -598,12 +903,19 @@ class SimulationSession:
             priv_acc = int(sim_state[idx, 2] > 0)
             imp = int(impacted[idx] > 0)
             active_decoys = int(np.sum(curr_procs[idx] == -1))
+            profile = HOST_PROFILES.get(
+                host,
+                {"role_fr": host, "role_en": host, "criticality": "medium"},
+            )
 
             items.append(
                 {
                     "index": idx,
                     "name": host,
                     "subnet": HOST_SUBNETS.get(host, "unknown"),
+                    "role_fr": profile["role_fr"],
+                    "role_en": profile["role_en"],
+                    "criticality": profile["criticality"],
                     "status": _host_visual_status(known_scanned, user_acc, priv_acc, imp),
                     "known_or_scanned": known_scanned,
                     "user_access": bool(user_acc),
@@ -641,6 +953,35 @@ class SimulationSession:
                 }
             )
         return actions
+
+    def _reference_to_step(self) -> dict[str, Any] | None:
+        if not self._current_reference:
+            return None
+        ref_hist = self._current_reference["history"]
+        upto = min(self._step_count, len(ref_hist) - 1)
+        slice_rows = ref_hist[1 : upto + 1]
+        if slice_rows:
+            avail_to_step = 100.0 * float(
+                np.mean([row["service_availability"] for row in slice_rows])
+            )
+            reward_to_step = float(slice_rows[-1]["cumulative_reward"])
+            comp_to_step = int(slice_rows[-1]["compromised_hosts"])
+        else:
+            avail_to_step = 100.0
+            reward_to_step = 0.0
+            comp_to_step = 0
+
+        return {
+            "agent": self._current_reference["agent"],
+            "summary": self._current_reference["summary"],
+            "current": {
+                "step": upto,
+                "availability_pct": round(avail_to_step, 1),
+                "cumulative_reward": round(reward_to_step, 2),
+                "compromised_hosts": comp_to_step,
+            },
+            "history": ref_hist,
+        }
 
     def build_snapshot(self) -> dict[str, Any]:
         """Build a JSON-serializable state snapshot of the active simulation."""
@@ -687,6 +1028,7 @@ class SimulationSession:
                     "restore_count": int(self._last_info.get("restore_count", 0)),
                     "first_compromise_step": self._last_info.get("first_compromise_step"),
                 },
+                "reference_baseline": self._reference_to_step(),
                 "action_distribution": action_dist,
                 "action_counts": action_counts,
                 "hosts": self._extract_hosts(),

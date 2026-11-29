@@ -165,11 +165,13 @@ def test_http_server_routes_and_security(tmp_path: Path) -> None:
         with urllib.request.urlopen(f"{base}/", timeout=5) as resp:
             html = resp.read().decode("utf-8")
             assert resp.status == 200
-            assert "MiniCAGE // RL Cyber Defense" in html
+            assert "CyberShield RL // MiniCAGE Command Center" in html
 
         code, opts = _http_json(f"{base}/api/options")
         assert code == 200
         assert any(item["id"] == "manual" for item in opts["blue_agents"])
+        assert len(opts["executive_presets"]) == 5
+        assert "opserv" in opts["host_profiles"]
 
         code, snap = _http_json(
             f"{base}/api/configure",
@@ -184,10 +186,14 @@ def test_http_server_routes_and_security(tmp_path: Path) -> None:
         assert code == 200
         assert snap["step"] == 0
         assert snap["config"]["restore_cost"] == 4.0
+        assert snap["reference_baseline"] is not None
+        assert len(snap["reference_baseline"]["history"]) == 7
+        assert all("role_fr" in h and "role_en" in h for h in snap["hosts"])
 
         code, stepped = _http_json(f"{base}/api/step", {"steps": 3})
         assert code == 200
         assert stepped["step"] == 3
+        assert stepped["reference_baseline"]["current"]["step"] == 3
 
         code, reset_snap = _http_json(f"{base}/api/reset", {"seed": 99})
         assert code == 200

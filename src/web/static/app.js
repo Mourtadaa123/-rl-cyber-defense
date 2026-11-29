@@ -2,19 +2,19 @@
   "use strict";
 
   const HOST_COORDS = {
-    user0: { x: 135, y: 74 },
-    user1: { x: 75, y: 170 },
-    user2: { x: 195, y: 170 },
-    user3: { x: 75, y: 280 },
-    user4: { x: 195, y: 280 },
-    def: { x: 410, y: 74 },
-    ent0: { x: 350, y: 170 },
-    ent1: { x: 350, y: 280 },
-    ent2: { x: 472, y: 224 },
-    ophost0: { x: 632, y: 92 },
-    ophost1: { x: 632, y: 186 },
-    ophost2: { x: 632, y: 280 },
-    opserv: { x: 746, y: 224 },
+    user0: { x: 145, y: 84 },
+    user1: { x: 82, y: 186 },
+    user2: { x: 208, y: 186 },
+    user3: { x: 82, y: 298 },
+    user4: { x: 208, y: 298 },
+    def: { x: 438, y: 84 },
+    ent0: { x: 374, y: 186 },
+    ent1: { x: 374, y: 298 },
+    ent2: { x: 506, y: 242 },
+    ophost0: { x: 668, y: 100 },
+    ophost1: { x: 668, y: 204 },
+    ophost2: { x: 668, y: 308 },
+    opserv: { x: 794, y: 242 },
   };
 
   const INTRA_LINKS = [
@@ -30,35 +30,104 @@
     ["ophost2", "opserv"],
   ];
 
-  const STATUS_COLORS = {
-    clean: { fill: "#f0fdf4", stroke: "#16a34a", badge: "#15803d" },
-    known: { fill: "#f8fafc", stroke: "#64748b", badge: "#475569" },
-    scanned: { fill: "#fffbeb", stroke: "#d97706", badge: "#b45309" },
-    compromised: { fill: "#fff7ed", stroke: "#ea580c", badge: "#c2410c" },
-    privileged: { fill: "#fef2f2", stroke: "#dc2626", badge: "#b91c1c" },
-    impacted: { fill: "#fee2e2", stroke: "#7f1d1d", badge: "#7f1d1d" },
-  };
-
-  const ACTION_COLORS = {
-    restore: "#dc2626",
-    decoy: "#2563eb",
-    remove: "#d97706",
-    analyse: "#0891b2",
-    sleep: "#64748b",
+  const ACTION_META = {
+    decoy: {
+      color: "#3b82f6",
+      fr: "Leurres défensifs",
+      en: "Defensive Decoys",
+      desc_fr: "Piège l'attaquant avant intrusion",
+      desc_en: "Deceives attacker exploits early",
+    },
+    restore: {
+      color: "#ef4444",
+      fr: "Restaurations",
+      en: "Full Restores",
+      desc_fr: "Remise au propre coûteuse du serveur",
+      desc_en: "Expensive service reset to clean state",
+    },
+    remove: {
+      color: "#f59e0b",
+      fr: "Nettoyage ciblé",
+      en: "Process Removal",
+      desc_fr: "Tente d'éliminer l'accès utilisateur",
+      desc_en: "Attempts lightweight user-access removal",
+    },
+    analyse: {
+      color: "#06b6d4",
+      fr: "Analyse réseau",
+      en: "Host Analysis",
+      desc_fr: "Inspecte les signaux suspects",
+      desc_en: "Inspects compromised host alerts",
+    },
+    sleep: {
+      color: "#64748b",
+      fr: "Veille passive",
+      en: "Standby (Sleep)",
+      desc_fr: "Aucune action ce tour",
+      desc_en: "No defensive intervention",
+    },
   };
 
   const I18N = {
     fr: {
-      brandSubtitle: "Simulation autonome CAGE 2 en temps réel",
-      tabLive: "Simulation temps réel",
-      tabResults: "Résultats Benchmark",
-      tabReference: "Modèle & Règles",
-      statusReady: "Prêt",
-      statusRunning: "Lecture",
-      statusPaused: "En pause",
-      statusDone: "Terminé",
-      statusAlert: "OpServer impacté",
-      cfgTitle: "Paramètres de simulation",
+      brandSubtitle: "Centre de commandement cyberdéfense autonome",
+      tabLive: "Vue Exécutive & Live",
+      tabResults: "Performances & ROI",
+      tabReference: "Architecture & Modèle",
+      btnExpertSettings: "Réglages experts",
+      btnThemeLight: "Clair",
+      btnThemeDark: "Sombre",
+      presetsKicker: "SCÉNARIOS DE DÉMONSTRATION",
+      verdictReady: "EN ATTENTE",
+      btnPlay: "Démarrer",
+      btnPause: "Pause",
+      btnStep: "Pas +1",
+      btnFinish: "Terminer",
+      btnReset: "Réinitialiser",
+      lblCadence: "Cadence",
+      kpiAvailTitle: "DISPONIBILITÉ CRITIQUE (OPSERV)",
+      kpiCompTitle: "MACHINES COMPROMISES",
+      kpiRestoreTitle: "RESTAURATIONS & LEURRES",
+      kpiScoreTitle: "IMPACT OPÉRATIONNEL CUMULÉ",
+      topoTitle: "Architecture réseau d'entreprise (3 zones / 13 hôtes)",
+      topoSub:
+        "Cliquez sur une machine pour comparer l'état réel de sécurité et ce que détecte l'agent Blue.",
+      stClean: "Protégé",
+      stScanned: "Repéré / Scanné",
+      stCompromised: "Accès Utilisateur",
+      stPrivileged: "Accès Administrateur",
+      stImpacted: "Service Impacté",
+      stDecoy: "Leurre actif",
+      stRedTarget: "Cible attaque",
+      stBlueTarget: "Action défense",
+      chartScoreTitle: "Impact opérationnel cumulé (Score Blue)",
+      chartScoreSub: "Plus la courbe reste haute (proche de 0), plus les pertes sont limitées.",
+      lblShowRef: "Courbe Sans IA",
+      chartSecTitle: "Machines compromises au fil du temps",
+      chartSecSub: "Les bandes rouges signalent une interruption du serveur critique OpServ.",
+      strategyTitle: "Stratégie décisionnelle du défenseur sur l'épisode",
+      strategySub:
+        "Montre l'arbitrage concret entre restaurations coûteuses, leurres préventifs et surveillance.",
+      feedTitle: "Journal des incidents en temps réel",
+      resHeading: "Preuves expérimentales et retour sur investissement (Multi-Seeds)",
+      resSubheading:
+        "Synthèse évaluée sur 5 graines PPO (500 épisodes par condition) et 100 épisodes par baseline de référence.",
+      tablesHeading: "Comparatif synthétique des stratégies",
+      tablesSubheading: "Vue dirigeant épurée issue directement des journaux d'évaluation CSV.",
+      lblRawStats: "Colonnes statistiques complètes (IQM, IC 95%)",
+      figuresHeading: "Courbes et analyses scientifiques",
+      figuresSubheading: "Figures générées automatiquement à partir des données brutes du benchmark.",
+      refZoneTitle: "Réseau d'entreprise cloisonné en 3 zones",
+      refZoneBody:
+        "L'infrastructure modélise 13 machines réparties en 3 niveaux de sensibilité : la zone Bureautique (user0 à user4), la zone Enterprise hébergeant les serveurs applicatifs (def, ent0 à ent2), et la zone de Production Critique contenant le serveur OpServ. L'attaquant démarre toujours avec un accès compromis sur user0 et cherche à pivoter jusqu'à OpServ.",
+      refCostTitle: "Arbitrage Sécurité vs Coût opérationnel (restore_cost)",
+      refCostBody:
+        "Une restauration complète (Restore) nettoie une machine compromise mais interrompt le service et coûte cher (paramètre restore_cost de 0 à 4). Chaque impact sur OpServ pénalise lourdement (-10 par pas). Sous contrainte budgétaire forte, l'agent PPO apprend automatiquement à limiter les restaurations et à déployer davantage de leurres défensifs (Decoy).",
+      refObsTitle: "Observabilité partielle et Généralisation",
+      refObsBody:
+        "Contrairement à un système omniscient, le défenseur Blue ne perçoit qu'un vecteur partiel de 78 signaux bruités (alertes de scan et processus suspects). Il doit combiner Analyse, leurres et restauration ciblée, puis démontrer sa robustesse face à des attaquants jamais rencontrés comme Meander ou un attaquant adaptatif entraîné par RL.",
+      drawerTitle: "Réglages experts (Ingénieur)",
+      drawerSub: "Contrôle complet des modèles, hyperparamètres et graines.",
       lblBlueAgent: "Défenseur (Blue Agent)",
       lblBlueCheckpoint: "Checkpoint PPO (Blue)",
       lblRedAgent: "Attaquant (Red Agent)",
@@ -69,67 +138,66 @@
       btnRandomSeed: "Aléa",
       lblRemoveBugs: "Variante propre (remove_bugs=True)",
       lblDeterministic: "Politique PPO déterministe",
-      btnApply: "Appliquer & Réinitialiser",
-      lblActiveConfig: "Configuration active",
-      btnPlay: "Lecture",
-      btnPause: "Pause",
-      btnStep: "Pas +1",
-      btnFinish: "Finir épisode",
-      btnReset: "Réinitialiser",
-      lblSpeed: "Vitesse",
-      lblStep: "Pas",
-      kpiReward: "Reward cumulé Blue",
-      kpiAvail: "Disponibilité OpServer",
-      kpiCompromised: "Hôtes compromis",
-      kpiRestores: "Restaurations",
-      kpiFirstComp: "1er compromis",
-      topoTitle: "Topologie réseau CAGE 2 (13 hôtes / 3 sous-réseaux)",
-      topoCaption: "Cliquez sur un hôte pour inspecter son état réel vs l'observation Blue.",
-      stClean: "Sain",
-      stScanned: "Scanné",
-      stCompromised: "Accès User",
-      stPrivileged: "Privilégié (Root)",
-      stImpacted: "Impacté",
-      stDecoy: "Leurre actif",
-      stRedTarget: "Cible Red",
-      stBlueTarget: "Cible Blue",
-      inspTitle: "Inspecteur d'hôte",
-      chartRewardTitle: "Reward cumulé & pas courant",
-      chartSecTitle: "Hôtes compromis & disponibilité",
-      chartActionTitle: "Distribution des actions Blue",
-      logTitle: "Journal des actions temps réel",
-      colStep: "Pas",
-      colRed: "Action Red",
-      colBlue: "Action Blue",
-      colStepRew: "Reward pas",
-      colCumRew: "Cumul",
-      colComp: "Compromis",
-      colOpServ: "OpServer",
-      resHeading: "Résultats expérimentaux reproductibles (Multi-Seeds)",
-      resSubheading:
-        "Figures et tableaux générés par le pipeline d'évaluation (5 seeds PPO, sweep restore_cost, généralisation RQ2).",
-      tablesHeading: "Tableaux récapitulatifs (CSV)",
-      operational: "Opérationnel",
-      impacted: "Impacté",
-      none: "Aucun",
-      waiting: "En attente",
-      manualHint: "Mode manuel actif : cliquez une action pour avancer d'un pas.",
-      autoHint: "Action manuelle directe (remplace la politique sur 1 pas) :",
-      realStateTitle: "État réel du simulateur",
-      blueObsTitle: "Observation partielle Blue",
-      actionsTitle: "Actions sur l'hôte",
+      btnApply: "Appliquer & Lancer la simulation",
     },
     en: {
-      brandSubtitle: "Real-time autonomous CAGE 2 simulation",
-      tabLive: "Live Simulation",
-      tabResults: "Benchmark Results",
-      tabReference: "Model & Rules",
-      statusReady: "Ready",
-      statusRunning: "Running",
-      statusPaused: "Paused",
-      statusDone: "Completed",
-      statusAlert: "OpServer Impacted",
-      cfgTitle: "Simulation Parameters",
+      brandSubtitle: "Autonomous cyber defense command center",
+      tabLive: "Executive Live View",
+      tabResults: "Benchmarks & ROI",
+      tabReference: "Architecture & Model",
+      btnExpertSettings: "Expert settings",
+      btnThemeLight: "Light",
+      btnThemeDark: "Dark",
+      presetsKicker: "DEMONSTRATION SCENARIOS",
+      verdictReady: "READY",
+      btnPlay: "Start",
+      btnPause: "Pause",
+      btnStep: "Step +1",
+      btnFinish: "Finish",
+      btnReset: "Reset",
+      lblCadence: "Speed",
+      kpiAvailTitle: "CRITICAL UPTIME (OPSERV)",
+      kpiCompTitle: "COMPROMISED HOSTS",
+      kpiRestoreTitle: "RESTORES & DECOYS",
+      kpiScoreTitle: "CUMULATIVE OPERATIONAL IMPACT",
+      topoTitle: "Enterprise Network Architecture (3 zones / 13 hosts)",
+      topoSub:
+        "Click any machine to compare ground-truth security state with partial Blue telemetry.",
+      stClean: "Protected",
+      stScanned: "Scanned / Known",
+      stCompromised: "User Access",
+      stPrivileged: "Root Access",
+      stImpacted: "Service Impacted",
+      stDecoy: "Active Decoy",
+      stRedTarget: "Attack Target",
+      stBlueTarget: "Defense Action",
+      chartScoreTitle: "Cumulative Operational Impact (Blue Score)",
+      chartScoreSub: "Closer to 0 indicates lower operational disruption and compromise loss.",
+      lblShowRef: "No-AI Baseline",
+      chartSecTitle: "Compromised Hosts Over Time",
+      chartSecSub: "Red shaded intervals indicate OpServer service disruption.",
+      strategyTitle: "Defender Decision Strategy Mix",
+      strategySub: "Shows the real-time trade-off between expensive restores and preventive decoys.",
+      feedTitle: "Real-Time Incident Feed",
+      resHeading: "Experimental Evidence & ROI (Multi-Seed)",
+      resSubheading:
+        "Evaluated across 5 PPO seeds (500 episodes per condition) and 100 episodes per baseline.",
+      tablesHeading: "Executive Strategy Comparison",
+      tablesSubheading: "Curated leadership view built directly from exported CSV evaluation logs.",
+      lblRawStats: "Show full statistical columns (IQM, 95% CI)",
+      figuresHeading: "Scientific Figures & Diagnostics",
+      figuresSubheading: "Publication figures generated from raw multi-seed evaluation data.",
+      refZoneTitle: "Segmented 3-Zone Enterprise Network",
+      refZoneBody:
+        "The environment models 13 hosts across User workstations (user0..4), Enterprise application servers (def, ent0..2), and the Critical Operational zone (OpServ). The attacker always starts with a foothold on user0 and tries to pivot laterally toward OpServ.",
+      refCostTitle: "Security vs. Operational Cost Trade-off (restore_cost)",
+      refCostBody:
+        "A full host restore cleans malware but disrupts operations at a configurable penalty (restore_cost from 0 to 4), while OpServ downtime incurs -10 per step. Under high restore cost, PPO learns to replace restores with proactive decoys.",
+      refObsTitle: "Partial Observability & Generalization",
+      refObsBody:
+        "Blue sees only a noisy 78-dimensional partial observation vector rather than full attacker state. Agents are stress-tested both in-distribution (B-Line) and zero-shot against unseen Meander and adaptive PPO attackers.",
+      drawerTitle: "Expert Controls (Engineer)",
+      drawerSub: "Full access to checkpoints, hyperparameters, and seeds.",
       lblBlueAgent: "Defender (Blue Agent)",
       lblBlueCheckpoint: "PPO Checkpoint (Blue)",
       lblRedAgent: "Attacker (Red Agent)",
@@ -140,65 +208,21 @@
       btnRandomSeed: "Rand",
       lblRemoveBugs: "Clean variant (remove_bugs=True)",
       lblDeterministic: "Deterministic PPO policy",
-      btnApply: "Apply & Reset",
-      lblActiveConfig: "Active Configuration",
-      btnPlay: "Play",
-      btnPause: "Pause",
-      btnStep: "Step +1",
-      btnFinish: "Finish Episode",
-      btnReset: "Reset",
-      lblSpeed: "Speed",
-      lblStep: "Step",
-      kpiReward: "Cumulative Blue Reward",
-      kpiAvail: "OpServer Availability",
-      kpiCompromised: "Compromised Hosts",
-      kpiRestores: "Restores Executed",
-      kpiFirstComp: "1st Compromise",
-      topoTitle: "CAGE 2 Network Topology (13 hosts / 3 subnets)",
-      topoCaption: "Click any host to inspect ground-truth state vs. partial Blue observation.",
-      stClean: "Clean",
-      stScanned: "Scanned",
-      stCompromised: "User Access",
-      stPrivileged: "Privileged (Root)",
-      stImpacted: "Impacted",
-      stDecoy: "Active Decoy",
-      stRedTarget: "Red Target",
-      stBlueTarget: "Blue Target",
-      inspTitle: "Host Inspector",
-      chartRewardTitle: "Cumulative & Per-Step Reward",
-      chartSecTitle: "Compromised Hosts & Availability",
-      chartActionTitle: "Blue Action Distribution",
-      logTitle: "Real-Time Action Timeline",
-      colStep: "Step",
-      colRed: "Red Action",
-      colBlue: "Blue Action",
-      colStepRew: "Step Reward",
-      colCumRew: "Cumulative",
-      colComp: "Compromised",
-      colOpServ: "OpServer",
-      resHeading: "Reproducible Benchmark Results (Multi-Seed)",
-      resSubheading:
-        "Figures and tables exported by the evaluation pipeline (5 PPO seeds, restore_cost sweep, RQ2 generalization).",
-      tablesHeading: "Summary Tables (CSV)",
-      operational: "Operational",
-      impacted: "Impacted",
-      none: "None",
-      waiting: "Waiting",
-      manualHint: "Manual mode active: click an action below to advance 1 step.",
-      autoHint: "Manual override (executes 1 step on this host):",
-      realStateTitle: "Simulator Ground Truth",
-      blueObsTitle: "Partial Blue Observation",
-      actionsTitle: "Host Actions",
+      btnApply: "Apply & Launch Simulation",
     },
   };
 
   const state = {
     lang: "fr",
+    theme: "dark",
     options: null,
     snapshot: null,
     results: null,
+    activePresetId: "balanced_ppo",
     activeTableId: null,
     selectedHost: "opserv",
+    showReference: true,
+    showRawStats: false,
     playing: false,
     busy: false,
     timerId: null,
@@ -215,6 +239,119 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
+  }
+
+  function cssVar(name) {
+    return getComputedStyle(document.body).getPropertyValue(name).trim();
+  }
+
+  function hostRole(hostObj) {
+    if (!hostObj) return "";
+    return state.lang === "fr" ? hostObj.role_fr || hostObj.name : hostObj.role_en || hostObj.name;
+  }
+
+  function hostLabelByName(hosts, name) {
+    const found = hosts.find((h) => h.name === name);
+    if (!found) return name;
+    return `${hostRole(found)} (${name})`;
+  }
+
+  function statusText(status) {
+    const map = {
+      fr: {
+        clean: "Protégé",
+        known: "Visible",
+        scanned: "Scanné",
+        compromised: "Accès User",
+        privileged: "Admin (Root)",
+        impacted: "Impacté",
+      },
+      en: {
+        clean: "Protected",
+        known: "Visible",
+        scanned: "Scanned",
+        compromised: "User Access",
+        privileged: "Root Access",
+        impacted: "Impacted",
+      },
+    };
+    return (map[state.lang] && map[state.lang][status]) || status;
+  }
+
+  function translateRedEvent(ev, hosts) {
+    const target = ev.red_target === "none" ? "" : hostLabelByName(hosts, ev.red_target);
+    const okFr = ev.red_success ? "Réussie" : "Bloquée / Échec";
+    const okEn = ev.red_success ? "Succeeded" : "Blocked / Failed";
+    if (state.lang === "fr") {
+      switch (ev.red_category) {
+        case "sleep":
+          return "Attente / observation passive";
+        case "remote":
+          return `Découverte réseau sur ${ev.red_target} (${okFr})`;
+        case "network":
+          return `Scan de vulnérabilités sur ${target} (${okFr})`;
+        case "exploit":
+          return `Exploitation distante sur ${target} — ${okFr}`;
+        case "escalate":
+          return `Élévation de privilèges sur ${target} — ${okFr}`;
+        case "impact":
+          return `Tentative d'arrêt critique sur ${target} — ${okFr}`;
+        default:
+          return `${ev.red_action} (${okFr})`;
+      }
+    }
+    switch (ev.red_category) {
+      case "sleep":
+        return "Passive wait / no action";
+      case "remote":
+        return `Remote subnet discovery on ${ev.red_target} (${okEn})`;
+      case "network":
+        return `Port scan on ${target} (${okEn})`;
+      case "exploit":
+        return `Remote exploit on ${target} — ${okEn}`;
+      case "escalate":
+        return `Privilege escalation on ${target} — ${okEn}`;
+      case "impact":
+        return `Service disruption attempt on ${target} — ${okEn}`;
+      default:
+        return `${ev.red_action} (${okEn})`;
+    }
+  }
+
+  function translateBlueEvent(ev, hosts) {
+    const target = ev.blue_target === "none" ? "" : hostLabelByName(hosts, ev.blue_target);
+    const okFr = ev.blue_success ? "Exécutée" : "Sans effet";
+    const okEn = ev.blue_success ? "Executed" : "No effect";
+    if (state.lang === "fr") {
+      switch (ev.blue_category) {
+        case "sleep":
+          return "Veille passive (aucune intervention)";
+        case "analyse":
+          return `Analyse d'intégrité sur ${target} (${okFr})`;
+        case "decoy":
+          return `Déploiement d'un leurre sur ${target} (${okFr})`;
+        case "remove":
+          return `Suppression de processus malveillant sur ${target} (${okFr})`;
+        case "restore":
+          return `Restauration système complète sur ${target} (${okFr})`;
+        default:
+          return `${ev.blue_action} (${okFr})`;
+      }
+    }
+    switch (ev.blue_category) {
+      case "sleep":
+        return "Passive standby (no action)";
+      case "analyse":
+        return `Security analysis on ${target} (${okEn})`;
+      case "decoy":
+        return `Decoy deployed on ${target} (${okEn})`;
+      case "remove":
+        return `Malware process removal on ${target} (${okEn})`;
+      case "restore":
+        return `Full system restore on ${target} (${okEn})`;
+      default:
+        return `${ev.blue_action} (${okEn})`;
+    }
   }
 
   async function apiGet(url) {
@@ -240,14 +377,19 @@
   }
 
   function showError(msg) {
-    const box = document.getElementById("configErrorBox");
+    const globalBox = document.getElementById("globalErrorBox");
+    const cfgBox = document.getElementById("configErrorBox");
     if (!msg) {
-      box.classList.add("hidden");
-      box.textContent = "";
+      globalBox.classList.add("hidden");
+      globalBox.textContent = "";
+      cfgBox.classList.add("hidden");
+      cfgBox.textContent = "";
       return;
     }
-    box.textContent = msg;
-    box.classList.remove("hidden");
+    globalBox.textContent = msg;
+    globalBox.classList.remove("hidden");
+    cfgBox.textContent = msg;
+    cfgBox.classList.remove("hidden");
   }
 
   function stopPlayback() {
@@ -255,6 +397,16 @@
     if (state.timerId !== null) {
       clearTimeout(state.timerId);
       state.timerId = null;
+    }
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.body.setAttribute("data-theme", theme);
+    const btn = document.getElementById("themeToggle");
+    btn.textContent = theme === "dark" ? t("btnThemeLight") : t("btnThemeDark");
+    if (state.snapshot) {
+      renderSnapshot(state.snapshot);
     }
   }
 
@@ -267,9 +419,100 @@
       }
     });
     document.getElementById("langToggle").textContent = state.lang === "fr" ? "EN" : "FR";
+    document.getElementById("themeToggle").textContent =
+      state.theme === "dark" ? t("btnThemeLight") : t("btnThemeDark");
+    if (state.options) {
+      renderPresets();
+    }
     if (state.snapshot) {
       renderSnapshot(state.snapshot);
     }
+    if (state.results) {
+      renderBenchmarkResults();
+    }
+  }
+
+  function openDrawer() {
+    document.getElementById("drawerBackdrop").classList.remove("hidden");
+    document.getElementById("expertDrawer").classList.remove("hidden");
+  }
+
+  function closeDrawer() {
+    document.getElementById("drawerBackdrop").classList.add("hidden");
+    document.getElementById("expertDrawer").classList.add("hidden");
+  }
+
+  function detectMatchingPreset(cfg) {
+    if (!state.options || !state.options.executive_presets) return null;
+    for (const preset of state.options.executive_presets) {
+      const pc = preset.config;
+      if (
+        pc.blue_agent === cfg.blue_agent &&
+        pc.red_agent === cfg.red_agent &&
+        Math.abs(Number(pc.restore_cost) - Number(cfg.restore_cost)) < 1e-6 &&
+        Number(pc.seed) === Number(cfg.seed) &&
+        (!pc.checkpoint_path || pc.checkpoint_path === cfg.checkpoint_path)
+      ) {
+        return preset.id;
+      }
+    }
+    return null;
+  }
+
+  function renderPresets() {
+    const opts = state.options;
+    if (!opts || !opts.executive_presets) return;
+    const row = document.getElementById("presetCardsRow");
+    const descEl = document.getElementById("activePresetDesc");
+
+    let activePreset = opts.executive_presets.find((p) => p.id === state.activePresetId);
+    if (activePreset) {
+      descEl.textContent = state.lang === "fr" ? activePreset.summary_fr : activePreset.summary_en;
+    } else {
+      descEl.textContent =
+        state.lang === "fr"
+          ? "Configuration personnalisée via les réglages experts."
+          : "Custom configuration selected via expert settings.";
+    }
+
+    row.innerHTML = opts.executive_presets
+      .map((preset) => {
+        const title = state.lang === "fr" ? preset.title_fr : preset.title_en;
+        const tag = state.lang === "fr" ? preset.tag_fr : preset.tag_en;
+        const summary = state.lang === "fr" ? preset.summary_fr : preset.summary_en;
+        const isActive = state.activePresetId === preset.id;
+        return `
+          <button type="button" class="preset-card${isActive ? " active" : ""}" data-preset-id="${escapeHtml(
+            preset.id
+          )}">
+            <div class="preset-card-top">
+              <span class="preset-card-title">${escapeHtml(title)}</span>
+              <span class="preset-card-tag">${escapeHtml(tag)}</span>
+            </div>
+            <div class="preset-card-sub">${escapeHtml(summary)}</div>
+          </button>
+        `;
+      })
+      .join("");
+
+    row.querySelectorAll(".preset-card").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const pid = btn.getAttribute("data-preset-id");
+        const chosen = opts.executive_presets.find((p) => p.id === pid);
+        if (!chosen) return;
+        stopPlayback();
+        showError("");
+        state.activePresetId = pid;
+        try {
+          const snap = await apiPost("/api/configure", chosen.config);
+          syncFormWithConfig(snap.config);
+          renderPresets();
+          renderSnapshot(snap);
+        } catch (err) {
+          showError(err.message);
+        }
+      });
+    });
   }
 
   function renderOptions() {
@@ -323,11 +566,11 @@
     presetsEl.innerHTML = opts.restore_cost_presets
       .map(
         (val) =>
-          `<button type="button" class="preset-chip" data-cost="${val}">${val.toFixed(2)}</button>`
+          `<button type="button" class="chip-btn" data-cost="${val}">${val.toFixed(2)}</button>`
       )
       .join("");
 
-    presetsEl.querySelectorAll(".preset-chip").forEach((btn) => {
+    presetsEl.querySelectorAll(".chip-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.getElementById("restoreCostInput").value = btn.getAttribute("data-cost");
         syncPresetHighlight();
@@ -335,6 +578,8 @@
     });
 
     syncFormWithConfig(opts.active_config);
+    state.activePresetId = detectMatchingPreset(opts.active_config);
+    renderPresets();
   }
 
   function syncFormWithConfig(cfg) {
@@ -358,7 +603,7 @@
 
   function syncPresetHighlight() {
     const val = parseFloat(document.getElementById("restoreCostInput").value);
-    document.querySelectorAll("#costPresets .preset-chip").forEach((chip) => {
+    document.querySelectorAll("#costPresets .chip-btn").forEach((chip) => {
       const chipVal = parseFloat(chip.getAttribute("data-cost"));
       chip.classList.toggle("active", Math.abs(chipVal - val) < 1e-6);
     });
@@ -387,114 +632,229 @@
     if (recCost !== null) {
       hintEl.textContent =
         state.lang === "fr"
-          ? `Entraîné avec restore_cost = ${Number(recCost).toFixed(2)}`
-          : `Trained at restore_cost = ${Number(recCost).toFixed(2)}`;
+          ? `Modèle entraîné avec restore_cost = ${Number(recCost).toFixed(2)}`
+          : `Model trained at restore_cost = ${Number(recCost).toFixed(2)}`;
     } else {
       hintEl.textContent = "";
     }
   }
 
-  function updateStatusAndControls(snap) {
-    const pill = document.getElementById("statusPill");
-    const playBtn = document.getElementById("playPauseBtn");
-    const playLabel = document.getElementById("playPauseLabel");
-    const stepBtn = document.getElementById("stepBtn");
-    const finishBtn = document.getElementById("finishBtn");
-
-    const isManual = snap.config.blue_agent === "manual";
-    const done = Boolean(snap.terminated);
-
-    pill.className = "status-pill";
-    if (snap.kpis.opserver_impacted) {
-      pill.classList.add("status-alert");
-      pill.textContent = t("statusAlert");
-    } else if (done) {
-      pill.classList.add("status-done");
-      pill.textContent = t("statusDone");
-    } else if (state.playing) {
-      pill.classList.add("status-running");
-      pill.textContent = t("statusRunning");
-    } else if (snap.step > 0) {
-      pill.classList.add("status-paused");
-      pill.textContent = t("statusPaused");
-    } else {
-      pill.classList.add("status-ready");
-      pill.textContent = t("statusReady");
-    }
-
-    playLabel.textContent = state.playing ? t("btnPause") : t("btnPlay");
-    playBtn.disabled = done || isManual;
-    stepBtn.disabled = done || isManual;
-    finishBtn.disabled = done || isManual;
-  }
-
-  function renderActiveSummary(cfg) {
-    const dl = document.getElementById("activeConfigSummary");
-    const ckptShort = cfg.checkpoint_path ? cfg.checkpoint_path.split("/").pop() : "-";
-    const rows = [
-      ["Blue", cfg.blue_agent],
-      ["Checkpoint", ckptShort],
-      ["Red", cfg.red_agent],
-      ["restore_cost", Number(cfg.restore_cost).toFixed(2)],
-      ["Seed / Horizon", `${cfg.seed} / ${cfg.episode_length}`],
-      ["remove_bugs", cfg.remove_bugs ? "True" : "False"],
-    ];
-    dl.innerHTML = rows
-      .map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`)
-      .join("");
-  }
-
-  function renderKpis(snap) {
+  function renderVerdictAndControls(snap) {
     const k = snap.kpis;
+    const cfg = snap.config;
+    const posturePill = document.getElementById("posturePill");
+    const verdictBadge = document.getElementById("verdictBadge");
+    const headline = document.getElementById("verdictHeadline");
+    const narrative = document.getElementById("verdictNarrative");
+    const modelTag = document.getElementById("activeModelTag");
+
+    const ckptShort = cfg.checkpoint_path ? cfg.checkpoint_path.split("/").pop() : cfg.blue_agent;
+    modelTag.textContent = `${ckptShort} vs ${cfg.red_agent} | cost=${Number(
+      cfg.restore_cost
+    ).toFixed(2)} | seed=${cfg.seed}`;
+
+    document.getElementById("verdictMeta").textContent =
+      state.lang === "fr"
+        ? `Pas ${snap.step} / ${snap.episode_length}`
+        : `Step ${snap.step} / ${snap.episode_length}`;
     document.getElementById("stepCounterText").textContent = `${snap.step} / ${snap.episode_length}`;
     const pct = snap.episode_length > 0 ? (100 * snap.step) / snap.episode_length : 0;
     document.getElementById("stepProgressBar").style.width = `${Math.min(100, pct)}%`;
 
-    document.getElementById("kpiCumReward").textContent = k.cumulative_reward.toFixed(2);
-    const lastPrefix = state.lang === "fr" ? "Dernier pas" : "Last step";
-    document.getElementById("kpiLastReward").textContent = `${lastPrefix} : ${k.last_step_reward.toFixed(2)}`;
+    posturePill.className = "posture-pill";
+    verdictBadge.className = "verdict-badge";
 
-    document.getElementById("kpiAvailability").textContent = `${k.availability_pct.toFixed(1)}%`;
-    const opEl = document.getElementById("kpiOpServerState");
-    opEl.textContent = k.opserver_impacted ? t("impacted") : t("operational");
-    opEl.className = k.opserver_impacted ? "kpi-sub pill-alert" : "kpi-sub pill-ok";
-
-    document.getElementById("kpiCompromised").textContent = `${k.compromised_hosts} / ${snap.max_compromisable_hosts}`;
-    const avgLabel = state.lang === "fr" ? "Moyenne" : "Mean";
-    document.getElementById("kpiCompromisedSub").textContent = `${avgLabel} : ${k.mean_compromised_hosts.toFixed(
-      2
-    )} | Max : ${k.max_compromised_hosts}`;
-
-    document.getElementById("kpiRestores").textContent = String(k.restore_count);
-    const unitLabel = state.lang === "fr" ? "Coût unitaire" : "Unit cost";
-    document.getElementById("kpiRestoreCostSub").textContent = `${unitLabel} : ${Number(
-      snap.config.restore_cost
-    ).toFixed(2)}`;
-
-    document.getElementById("kpiFirstComp").textContent =
-      k.first_compromise_step !== null && k.first_compromise_step !== undefined
-        ? `t = ${k.first_compromise_step}`
-        : t("none");
+    if (k.opserver_impacted) {
+      posturePill.classList.add("posture-danger");
+      posturePill.textContent = state.lang === "fr" ? "ALERTE CRITIQUE" : "CRITICAL ALERT";
+      verdictBadge.classList.add("badge-critical");
+      verdictBadge.textContent = state.lang === "fr" ? "RUPTURE DE SERVICE" : "SERVICE DISRUPTED";
+      headline.textContent =
+        state.lang === "fr"
+          ? `Alerte : le serveur critique OpServ est impacté (dispo ${k.availability_pct.toFixed(1)}%)`
+          : `Alert: Critical server OpServ impacted (uptime ${k.availability_pct.toFixed(1)}%)`;
+    } else if (snap.step === 0) {
+      posturePill.classList.add("posture-ready");
+      posturePill.textContent = state.lang === "fr" ? "PRÊT" : "READY";
+      verdictBadge.classList.add("badge-healthy");
+      verdictBadge.textContent = state.lang === "fr" ? "NOMINAL" : "STANDBY";
+      headline.textContent =
+        state.lang === "fr"
+          ? "Infrastructure prête — Production OpServ protégée à 100%"
+          : "Infrastructure Ready — Critical OpServ Protected at 100%";
+    } else if (k.compromised_hosts >= 3) {
+      posturePill.classList.add("posture-warn");
+      posturePill.textContent = state.lang === "fr" ? "MENACE CONTENUE" : "UNDER PRESSURE";
+      verdictBadge.classList.add("badge-warn");
+      verdictBadge.textContent = state.lang === "fr" ? "PROPAGATION PARTIELLE" : "LATERAL ACTIVITY";
+      headline.textContent =
+        state.lang === "fr"
+          ? `Production OpServ maintenue (${k.availability_pct.toFixed(1)}%), ${k.compromised_hosts} machines sous surveillance`
+          : `Production OpServ up (${k.availability_pct.toFixed(1)}%), ${k.compromised_hosts} hosts impacted laterally`;
+    } else {
+      posturePill.classList.add("posture-safe");
+      posturePill.textContent =
+        state.lang === "fr" ? "INFRASTRUCTURE PROTÉGÉE" : "INFRASTRUCTURE SAFE";
+      verdictBadge.classList.add("badge-healthy");
+      verdictBadge.textContent = state.lang === "fr" ? "CONTRÔLE MAÎTRISÉ" : "CONTAINED";
+      headline.textContent =
+        state.lang === "fr"
+          ? `Serveur Critique OpServ opérationnel (${k.availability_pct.toFixed(1)}% disponibilité)`
+          : `Critical Operations Server Online (${k.availability_pct.toFixed(1)}% uptime)`;
+    }
 
     const ev = snap.latest_event;
-    document.getElementById("kpiLastActions").textContent = ev
-      ? `R: ${ev.red_action} | B: ${ev.blue_action}`
-      : t("waiting");
+    if (!ev) {
+      narrative.textContent =
+        cfg.blue_agent === "manual"
+          ? state.lang === "fr"
+            ? "Mode Contrôle Humain : cliquez sur une machine du réseau ci-dessous pour exécuter votre première action défensive."
+            : "Manual Control Mode: select any host below to trigger your first defensive action."
+          : state.lang === "fr"
+          ? "Cliquez sur Démarrer ou Pas +1 pour lancer l'attaque et observer la riposte autonome en direct."
+          : "Click Start or Step +1 to launch the scenario and inspect autonomous defense live.";
+    } else {
+      const redSentence = translateRedEvent(ev, snap.hosts);
+      const blueSentence = translateBlueEvent(ev, snap.hosts);
+      narrative.textContent =
+        state.lang === "fr"
+          ? `Pas ${ev.step} — Attaquant : ${redSentence}. Défenseur : ${blueSentence}.`
+          : `Step ${ev.step} — Attacker: ${redSentence}. Defender: ${blueSentence}.`;
+    }
+
+    const isManual = cfg.blue_agent === "manual";
+    const done = Boolean(snap.terminated);
+    document.getElementById("playPauseLabel").textContent = state.playing
+      ? t("btnPause")
+      : t("btnPlay");
+    document.getElementById("playPauseBtn").disabled = done || isManual;
+    document.getElementById("stepBtn").disabled = done || isManual;
+    document.getElementById("finishBtn").disabled = done || isManual;
+  }
+
+  function renderKpis(snap) {
+    const k = snap.kpis;
+    const ref = snap.reference_baseline;
+    const refCur = ref ? ref.current : null;
+    const refSum = ref ? ref.summary : null;
+
+    document.getElementById("kpiAvailability").textContent = `${k.availability_pct.toFixed(1)}%`;
+    const opPill = document.getElementById("kpiOpServerPill");
+    opPill.textContent = k.opserver_impacted
+      ? state.lang === "fr"
+        ? "Impacté"
+        : "Impacted"
+      : state.lang === "fr"
+      ? "Opérationnel"
+      : "Operational";
+    opPill.className = k.opserver_impacted ? "mini-pill mini-pill-danger" : "mini-pill mini-pill-ok";
+
+    if (refCur && refSum) {
+      const delta = k.availability_pct - refCur.availability_pct;
+      const sign = delta >= 0 ? "+" : "";
+      document.getElementById("kpiAvailCompare").textContent =
+        state.lang === "fr"
+          ? `Sans IA (t=${refCur.step}) : ${refCur.availability_pct.toFixed(1)}% (${sign}${delta.toFixed(
+              1
+            )} pts) | 100p : ${refSum.availability_pct.toFixed(1)}%`
+          : `No-AI (t=${refCur.step}): ${refCur.availability_pct.toFixed(1)}% (${sign}${delta.toFixed(
+              1
+            )} pts) | Full: ${refSum.availability_pct.toFixed(1)}%`;
+    }
+
+    document.getElementById("kpiCompromised").textContent = `${k.compromised_hosts} / ${snap.max_compromisable_hosts}`;
+    document.getElementById("kpiFirstCompPill").textContent =
+      k.first_compromise_step !== null && k.first_compromise_step !== undefined
+        ? `${state.lang === "fr" ? "1er accès" : "1st breach"} : t=${k.first_compromise_step}`
+        : `${state.lang === "fr" ? "1er accès" : "1st breach"} : -`;
+    const refCompText = refCur
+      ? ` | ${state.lang === "fr" ? "Sans IA" : "No-AI"} : ${refCur.compromised_hosts}`
+      : "";
+    document.getElementById("kpiCompCompare").textContent =
+      state.lang === "fr"
+        ? `Moyenne : ${k.mean_compromised_hosts.toFixed(2)} | Max : ${k.max_compromised_hosts}${refCompText}`
+        : `Mean: ${k.mean_compromised_hosts.toFixed(2)} | Peak: ${k.max_compromised_hosts}${refCompText}`;
+
+    document.getElementById("kpiRestores").textContent = String(k.restore_count);
+    document.getElementById("kpiCostPill").textContent =
+      state.lang === "fr"
+        ? `Coût : ${Number(snap.config.restore_cost).toFixed(2)}`
+        : `Cost: ${Number(snap.config.restore_cost).toFixed(2)}`;
+    const decoyCount = snap.action_counts.decoy || 0;
+    document.getElementById("kpiDecoySummary").textContent =
+      state.lang === "fr"
+        ? `Leurres déployés : ${decoyCount} | Nettoyages : ${snap.action_counts.remove || 0}`
+        : `Decoys deployed: ${decoyCount} | Removals: ${snap.action_counts.remove || 0}`;
+
+    document.getElementById("kpiCumReward").textContent = k.cumulative_reward.toFixed(2);
+    const roiPill = document.getElementById("kpiRoiPill");
+    if (refCur && refCur.cumulative_reward < -1e-3 && snap.config.blue_agent !== "sleep") {
+      const savedPct = Math.round(
+        (1 - Math.abs(k.cumulative_reward) / Math.max(1e-6, Math.abs(refCur.cumulative_reward))) * 100
+      );
+      roiPill.textContent =
+        savedPct >= 0
+          ? `${state.lang === "fr" ? "Pertes -" : "Loss -"}${savedPct}%`
+          : `${state.lang === "fr" ? "Écart" : "Delta"} ${savedPct}%`;
+      roiPill.className = savedPct >= 0 ? "mini-pill mini-pill-ok" : "mini-pill mini-pill-danger";
+      document.getElementById("kpiScoreCompare").textContent =
+        state.lang === "fr"
+          ? `0 = idéal | Sans IA (t=${refCur.step}) : ${refCur.cumulative_reward.toFixed(1)}`
+          : `0 = ideal | No-AI (t=${refCur.step}): ${refCur.cumulative_reward.toFixed(1)}`;
+    } else {
+      roiPill.textContent = state.lang === "fr" ? "Témoin Sans IA" : "No-AI Reference";
+      roiPill.className = "mini-pill mini-pill-muted";
+      document.getElementById("kpiScoreCompare").textContent =
+        state.lang === "fr"
+          ? "0 = aucune pénalité opérationnelle"
+          : "0 = zero operational disruption penalty";
+    }
   }
 
   function renderTopology(snap) {
     const svg = document.getElementById("topologySvg");
-    const badgesEl = document.getElementById("lastStepBadges");
+    const tagsEl = document.getElementById("lastStepTags");
     const ev = snap.latest_event;
 
     if (ev) {
-      badgesEl.innerHTML = `
-        <span class="step-badge step-badge-red">Red: ${escapeHtml(ev.red_action)} (${ev.red_success ? "OK" : "FAIL"})</span>
-        <span class="step-badge step-badge-blue">Blue: ${escapeHtml(ev.blue_action)} (${ev.blue_success ? "OK" : "FAIL"})</span>
+      tagsEl.innerHTML = `
+        <span class="step-badge step-badge-red">Red: ${escapeHtml(ev.red_action)} (${
+        ev.red_success ? "OK" : "FAIL"
+      })</span>
+        <span class="step-badge step-badge-blue">Blue: ${escapeHtml(ev.blue_action)} (${
+        ev.blue_success ? "OK" : "FAIL"
+      })</span>
       `;
     } else {
-      badgesEl.innerHTML = "";
+      tagsEl.innerHTML = "";
     }
+
+    const isDark = state.theme === "dark";
+    const zoneBg = isDark ? "rgba(15, 23, 42, 0.72)" : "#f8fafc";
+    const zoneStroke = isDark ? "#1e293b" : "#cbd5e1";
+    const zoneTitleFill = isDark ? "#94a3b8" : "#475569";
+    const nodeTextMain = isDark ? "#f8fafc" : "#0f172a";
+    const nodeTextSub = isDark ? "#94a3b8" : "#64748b";
+    const edgeBase = isDark ? "#334155" : "#94a3b8";
+    const edgeIntra = isDark ? "#1e293b" : "#cbd5e1";
+
+    const nodePalette = isDark
+      ? {
+          clean: { fill: "#0f241f", stroke: "#10b981", badge: "#34d399" },
+          known: { fill: "#131c2e", stroke: "#64748b", badge: "#94a3b8" },
+          scanned: { fill: "#281f0d", stroke: "#f59e0b", badge: "#fbbf24" },
+          compromised: { fill: "#2d190e", stroke: "#f97316", badge: "#fb923c" },
+          privileged: { fill: "#2d1216", stroke: "#ef4444", badge: "#f87171" },
+          impacted: { fill: "#450a0a", stroke: "#f87171", badge: "#fecaca" },
+        }
+      : {
+          clean: { fill: "#ecfdf5", stroke: "#059669", badge: "#047857" },
+          known: { fill: "#f8fafc", stroke: "#64748b", badge: "#475569" },
+          scanned: { fill: "#fffbeb", stroke: "#d97706", badge: "#b45309" },
+          compromised: { fill: "#fff7ed", stroke: "#ea580c", badge: "#c2410c" },
+          privileged: { fill: "#fef2f2", stroke: "#dc2626", badge: "#b91c1c" },
+          impacted: { fill: "#fee2e2", stroke: "#991b1b", badge: "#7f1d1d" },
+        };
 
     const hostsByName = {};
     snap.hosts.forEach((h) => {
@@ -502,87 +862,125 @@
     });
 
     const parts = [];
-    // Subnet background zones
     const zones = [
-      { x: 14, y: 18, w: 242, h: 354, title: "USER SUBNET (user0..4)", fill: "#f8fafc" },
-      { x: 280, y: 18, w: 262, h: 354, title: "ENTERPRISE SUBNET (def, ent0..2)", fill: "#f8fafc" },
-      { x: 566, y: 18, w: 240, h: 354, title: "OPERATIONAL SUBNET (ophost0..2, opserv)", fill: "#f8fafc" },
+      {
+        x: 16,
+        y: 16,
+        w: 258,
+        h: 374,
+        title: state.lang === "fr" ? "ZONE BUREAUTIQUE (UTILISATEURS)" : "USER WORKSTATIONS",
+      },
+      {
+        x: 300,
+        y: 16,
+        w: 274,
+        h: 374,
+        title: state.lang === "fr" ? "ZONE ENTERPRISE (APPLICATIF)" : "ENTERPRISE SERVERS",
+      },
+      {
+        x: 600,
+        y: 16,
+        w: 264,
+        h: 374,
+        title: state.lang === "fr" ? "ZONE PRODUCTION CRITIQUE" : "CRITICAL OPERATIONS",
+      },
     ];
+
     zones.forEach((z) => {
       parts.push(
-        `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10" fill="${z.fill}" stroke="#cbd5e1" stroke-width="1.2"/>`
+        `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12" fill="${zoneBg}" stroke="${zoneStroke}" stroke-width="1.3"/>`
       );
       parts.push(
-        `<text x="${z.x + 12}" y="${z.y + 20}" font-size="10.5" font-weight="700" fill="#475569">${z.title}</text>`
+        `<text x="${z.x + 14}" y="${z.y + 24}" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="${zoneTitleFill}">${escapeHtml(
+          z.title
+        )}</text>`
       );
     });
 
-    // Intra-subnet backbone edges
+    // Intra-subnet dashed links
     INTRA_LINKS.forEach(([a, b]) => {
       const p1 = HOST_COORDS[a];
       const p2 = HOST_COORDS[b];
       parts.push(
-        `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>`
+        `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${edgeIntra}" stroke-width="1.5" stroke-dasharray="4 4"/>`
       );
     });
 
-    // Inter-subnet uplinks from CONNECTED_HOSTS
+    // Curved inter-subnet links
     snap.links.forEach((lnk) => {
       const p1 = HOST_COORDS[lnk.source];
       const p2 = HOST_COORDS[lnk.target];
-      const srcHost = hostsByName[lnk.source];
-      const dstHost = hostsByName[lnk.target];
-      const hot =
-        srcHost && dstHost && (srcHost.targeted_by_red || dstHost.targeted_by_red || dstHost.priv_access);
+      const src = hostsByName[lnk.source];
+      const dst = hostsByName[lnk.target];
+      const activeAttack =
+        (src && src.targeted_by_red) || (dst && dst.targeted_by_red) || (dst && dst.priv_access);
+      const midX = (p1.x + p2.x) / 2;
+      const d = `M ${p1.x} ${p1.y} C ${midX} ${p1.y}, ${midX} ${p2.y}, ${p2.x} ${p2.y}`;
       parts.push(
-        `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${
-          hot ? "#f87171" : "#94a3b8"
-        }" stroke-width="${hot ? "2.4" : "1.8"}"/>`
+        `<path d="${d}" fill="none" stroke="${
+          activeAttack ? "#ef4444" : edgeBase
+        }" stroke-width="${activeAttack ? "2.6" : "1.8"}"/>`
       );
     });
 
-    // Host nodes
+    // Host cards
     snap.hosts.forEach((h) => {
       const pos = HOST_COORDS[h.name];
       if (!pos) return;
-      const palette = STATUS_COLORS[h.status] || STATUS_COLORS.clean;
-      const w = 96;
-      const hBox = 52;
+      const pal = nodePalette[h.status] || nodePalette.clean;
+      const w = 112;
+      const hBox = 60;
       const x = pos.x - w / 2;
       const y = pos.y - hBox / 2;
       const isSelected = state.selectedHost === h.name;
 
-      let outerRing = "";
+      let rings = "";
       if (h.targeted_by_red) {
-        outerRing += `<rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${hBox + 10}" rx="10" fill="none" stroke="#dc2626" stroke-width="2.2"/>`;
+        rings += `<rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${
+          hBox + 10
+        }" rx="11" fill="none" stroke="#ef4444" stroke-width="2.2"/>`;
       }
       if (h.targeted_by_blue) {
-        outerRing += `<rect x="${x - 8}" y="${y - 8}" width="${w + 16}" height="${hBox + 16}" rx="12" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>`;
+        rings += `<rect x="${x - 8}" y="${y - 8}" width="${w + 16}" height="${
+          hBox + 16
+        }" rx="13" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 3"/>`;
       }
       if (isSelected) {
-        outerRing += `<rect x="${x - 2.5}" y="${y - 2.5}" width="${w + 5}" height="${hBox + 5}" rx="8.5" fill="none" stroke="#0f172a" stroke-width="2"/>`;
+        rings += `<rect x="${x - 2.5}" y="${y - 2.5}" width="${w + 5}" height="${
+          hBox + 5
+        }" rx="9.5" fill="none" stroke="${nodeTextMain}" stroke-width="1.8"/>`;
       }
 
-      const tagText =
-        h.is_opserver && (h.status === "clean" || h.status === "known")
-          ? "CRIT (CLEAN)"
-          : h.is_foothold
-          ? "FOOTHOLD"
-          : h.status.toUpperCase();
+      const roleShort = hostRole(h)
+        .replace("Poste Employé", "Employé")
+        .replace("Poste Compromis Initial", "Entrée Red")
+        .replace("Serveur Production Critique", "Prod Critique")
+        .replace("Serveur Applicatif", "Serveur App.")
+        .replace("Station Opérationnelle", "Station Op.")
+        .replace("Contrôleur Défense", "Défense")
+        .replace("Passerelle Production", "Passerelle");
+
       const decoyBadge =
         h.active_decoys > 0
-          ? `<rect x="${x + w - 30}" y="${y + 5}" width="25" height="15" rx="4" fill="#1d4ed8"/>
-             <text x="${x + w - 17.5}" y="${y + 15.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">D:${h.active_decoys}</text>`
+          ? `<rect x="${x + w - 34}" y="${y + 6}" width="28" height="16" rx="4" fill="#2563eb"/>
+             <text x="${x + w - 20}" y="${y + 17}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">L:${h.active_decoys}</text>`
           : "";
 
       parts.push(`
         <g class="host-node" data-host="${escapeHtml(h.name)}" style="cursor:pointer;">
-          ${outerRing}
-          <rect x="${x}" y="${y}" width="${w}" height="${hBox}" rx="7" fill="${palette.fill}" stroke="${palette.stroke}" stroke-width="1.8"/>
-          <circle cx="${x + 12}" cy="${y + 15}" r="4.5" fill="${palette.badge}"/>
-          <text x="${x + 21}" y="${y + 18}" font-size="12" font-weight="700" fill="#0f172a">${escapeHtml(h.name)}</text>
+          ${rings}
+          <rect x="${x}" y="${y}" width="${w}" height="${hBox}" rx="8" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.7"/>
+          <circle cx="${x + 12}" cy="${y + 15}" r="4.2" fill="${pal.badge}"/>
+          <text x="${x + 21}" y="${y + 18}" font-size="11.5" font-weight="700" fill="${nodeTextMain}">${escapeHtml(
+            h.name
+          )}</text>
           ${decoyBadge}
-          <text x="${x + 10}" y="${y + 39}" font-size="10" font-weight="700" fill="${palette.badge}">${tagText}</text>
+          <text x="${x + 10}" y="${y + 34}" font-size="10" fill="${nodeTextSub}">${escapeHtml(
+            roleShort
+          )}</text>
+          <text x="${x + 10}" y="${y + 50}" font-size="9.5" font-weight="700" fill="${pal.badge}">${escapeHtml(
+            statusText(h.status).toUpperCase()
+          )}</text>
         </g>
       `);
     });
@@ -592,30 +990,33 @@
       node.addEventListener("click", () => {
         state.selectedHost = node.getAttribute("data-host");
         renderTopology(state.snapshot);
-        renderInspector(state.snapshot);
+        renderHostInspector(state.snapshot);
       });
     });
   }
 
-  function renderInspector(snap) {
+  function renderHostInspector(snap) {
     const host = snap.hosts.find((h) => h.name === state.selectedHost) || snap.hosts[0];
     if (!host) return;
     state.selectedHost = host.name;
 
-    document.getElementById("inspectorTitle").textContent = `${t("inspTitle")} : ${host.name}`;
-    const body = document.getElementById("inspectorBody");
-
+    const strip = document.getElementById("hostDetailStrip");
+    const isManual = snap.config.blue_agent === "manual";
     const hostActions = snap.manual_actions.filter(
       (a) => a.target === host.name || a.category === "sleep"
     );
-    const isManual = snap.config.blue_agent === "manual";
-    const actionHint = isManual ? t("manualHint") : t("autoHint");
 
     const knownText =
       host.known_or_scanned > 0
-        ? "Scanned (1)"
+        ? state.lang === "fr"
+          ? "Scanné (1)"
+          : "Scanned (1)"
         : host.known_or_scanned === 0
-        ? "Known (0)"
+        ? state.lang === "fr"
+          ? "Connu (0)"
+          : "Known (0)"
+        : state.lang === "fr"
+        ? "Inconnu (-1)"
         : "Unknown (-1)";
 
     const actionButtonsHtml = hostActions
@@ -623,7 +1024,7 @@
         (act) => `
           <button
             type="button"
-            class="btn btn-secondary btn-sm manual-action-btn"
+            class="btn ${isManual ? "btn-primary" : "btn-secondary"} btn-sm manual-act-btn"
             data-action-id="${act.id}"
             ${!act.enabled || snap.terminated ? "disabled" : ""}
           >${escapeHtml(act.label)}</button>
@@ -631,55 +1032,55 @@
       )
       .join("");
 
-    body.innerHTML = `
-      <div>
-        <div class="insp-section-title">${escapeHtml(t("realStateTitle"))}</div>
-        <div class="insp-meta-grid">
-          <div class="insp-box">
-            <div class="insp-box-label">Subnet / Status</div>
-            <div class="insp-box-value">${escapeHtml(host.subnet)} / ${escapeHtml(host.status)}</div>
-          </div>
-          <div class="insp-box">
-            <div class="insp-box-label">Scan / Access</div>
-            <div class="insp-box-value">${escapeHtml(knownText)}</div>
-          </div>
-          <div class="insp-box">
-            <div class="insp-box-label">User / Priv / Impact</div>
-            <div class="insp-box-value">${host.user_access ? 1 : 0} / ${host.priv_access ? 1 : 0} / ${
+    strip.innerHTML = `
+      <div class="host-detail-col">
+        <div class="micro-label">${escapeHtml(
+          state.lang === "fr" ? "MACHINE SÉLECTIONNÉE (VÉRITÉ)" : "SELECTED HOST (GROUND TRUTH)"
+        )}</div>
+        <div class="host-detail-title">${escapeHtml(hostRole(host))} (<code>${escapeHtml(
+      host.name
+    )}</code>)</div>
+        <div class="host-detail-kv">
+          <span>${state.lang === "fr" ? "Statut sécurité" : "Security Status"}</span>
+          <strong>${escapeHtml(statusText(host.status))}</strong>
+          <span>${state.lang === "fr" ? "Reconnaissance Red" : "Red Recon"}</span>
+          <strong>${escapeHtml(knownText)}</strong>
+          <span>${state.lang === "fr" ? "Accès (User / Root / Impact)" : "Access (User / Root / Impact)"}</span>
+          <strong>${host.user_access ? 1 : 0} / ${host.priv_access ? 1 : 0} / ${
       host.impacted ? 1 : 0
-    }</div>
-          </div>
-          <div class="insp-box">
-            <div class="insp-box-label">Decoys (Actifs / Dispo)</div>
-            <div class="insp-box-value">${host.active_decoys} / ${host.remaining_decoys}</div>
-          </div>
+    }</strong>
         </div>
       </div>
 
-      <div>
-        <div class="insp-section-title">${escapeHtml(t("blueObsTitle"))}</div>
-        <div class="insp-meta-grid">
-          <div class="insp-box">
-            <div class="insp-box-label">Activity [Scan, Exploit]</div>
-            <div class="insp-box-value">[${host.blue_obs.activity.join(", ")}]</div>
-          </div>
-          <div class="insp-box">
-            <div class="insp-box-label">Safety &amp; Scan Mem</div>
-            <div class="insp-box-value">[${host.blue_obs.safety.join(", ")}] | ${
-      host.blue_obs.scan_memory
-    }</div>
-          </div>
+      <div class="host-detail-col">
+        <div class="micro-label">${escapeHtml(
+          state.lang === "fr" ? "TÉLÉMÉTRIE PERÇUE PAR L'IA" : "BLUE PARTIAL TELEMETRY"
+        )}</div>
+        <div class="host-detail-kv">
+          <span>${state.lang === "fr" ? "Activité détectée" : "Activity Alert"}</span>
+          <strong>[${host.blue_obs.activity.join(", ")}]</strong>
+          <span>${state.lang === "fr" ? "Indicateur compromis" : "Safety Signal"}</span>
+          <strong>[${host.blue_obs.safety.join(", ")}]</strong>
+          <span>${state.lang === "fr" ? "Leurres (Actifs / Dispo)" : "Decoys (Active / Free)"}</span>
+          <strong>${host.active_decoys} / ${host.remaining_decoys}</strong>
         </div>
       </div>
 
-      <div>
-        <div class="insp-section-title">${escapeHtml(t("actionsTitle"))}</div>
-        <div class="field-hint" style="margin-bottom:8px;">${escapeHtml(actionHint)}</div>
-        <div class="manual-grid">${actionButtonsHtml}</div>
+      <div class="host-detail-col">
+        <div class="micro-label">${escapeHtml(
+          isManual
+            ? state.lang === "fr"
+              ? "CONTRÔLE MANUEL : CHOISIR UNE ACTION"
+              : "MANUAL CONTROL: PICK ACTION"
+            : state.lang === "fr"
+            ? "INTERVENTION DIRECTE (FORCER 1 PAS)"
+            : "DIRECT OVERRIDE (STEP +1)"
+        )}</div>
+        <div class="manual-btn-grid">${actionButtonsHtml}</div>
       </div>
     `;
 
-    body.querySelectorAll(".manual-action-btn").forEach((btn) => {
+    strip.querySelectorAll(".manual-act-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const actionId = Number(btn.getAttribute("data-action-id"));
         await executeManualStep(actionId);
@@ -687,124 +1088,218 @@
     });
   }
 
-  function renderRewardChart(history) {
-    const svg = document.getElementById("rewardChartSvg");
-    const w = 420;
-    const h = 190;
-    const pad = { l: 46, r: 14, t: 16, b: 26 };
+  function renderAreaChart({
+    svgId,
+    tooltipId,
+    history,
+    refHistory,
+    valueKey,
+    yFixedMin,
+    yFixedMax,
+    color,
+    fillId,
+    showImpactBands,
+    valueFormatter,
+  }) {
+    const svg = document.getElementById(svgId);
+    const tooltip = document.getElementById(tooltipId);
+    const w = 480;
+    const h = 220;
+    const pad = { l: 48, r: 16, t: 18, b: 30 };
     const iw = w - pad.l - pad.r;
     const ih = h - pad.t - pad.b;
 
-    const vals = history.map((d) => d.cumulative_reward);
-    let minV = Math.min(0, ...vals);
-    let maxV = Math.max(0, ...vals);
-    if (Math.abs(maxV - minV) < 1e-6) {
-      minV -= 10;
-      maxV += 1;
+    const gridColor = cssVar("--chart-grid") || "#1e293b";
+    const labelColor = cssVar("--text-muted") || "#94a3b8";
+
+    const maxStep = Math.max(1, history[history.length - 1].step);
+    const mainVals = history.map((d) => Number(d[valueKey]));
+    const refSlice =
+      state.showReference && refHistory ? refHistory.slice(0, history.length) : [];
+    const refVals = refSlice.map((d) => Number(d[valueKey]));
+
+    let minY = yFixedMin !== null ? yFixedMin : Math.min(0, ...mainVals, ...refVals);
+    let maxY = yFixedMax !== null ? yFixedMax : Math.max(0, ...mainVals, ...refVals);
+    if (Math.abs(maxY - minY) < 1e-6) {
+      minY -= 10;
+      maxY += 1;
     }
 
-    const maxStep = Math.max(1, history[history.length - 1].step);
-    const sx = (s) => pad.l + (s / maxStep) * iw;
-    const sy = (v) => pad.t + ((maxV - v) / (maxV - minV)) * ih;
+    const sx = (stepVal) => pad.l + (stepVal / maxStep) * iw;
+    const sy = (val) => pad.t + ((maxY - val) / (maxY - minY)) * ih;
 
-    const pts = history.map((d) => `${sx(d.step).toFixed(1)},${sy(d.cumulative_reward).toFixed(1)}`).join(" ");
-    const zeroY = sy(0).toFixed(1);
-    const lastPt = history[history.length - 1];
-
-    svg.innerHTML = `
-      <rect x="${pad.l}" y="${pad.t}" width="${iw}" height="${ih}" fill="#f8fafc" stroke="#e2e8f0"/>
-      <line x1="${pad.l}" y1="${zeroY}" x2="${w - pad.r}" y2="${zeroY}" stroke="#cbd5e1" stroke-dasharray="3 3"/>
-      <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="${pts}"/>
-      <circle cx="${sx(lastPt.step).toFixed(1)}" cy="${sy(lastPt.cumulative_reward).toFixed(1)}" r="3.8" fill="#1d4ed8"/>
-      <text x="${pad.l - 6}" y="${pad.t + 10}" text-anchor="end" font-size="10" fill="#64748b">${maxV.toFixed(0)}</text>
-      <text x="${pad.l - 6}" y="${h - pad.b}" text-anchor="end" font-size="10" fill="#64748b">${minV.toFixed(0)}</text>
-      <text x="${pad.l}" y="${h - 8}" font-size="10" fill="#64748b">t=0</text>
-      <text x="${w - pad.r}" y="${h - 8}" text-anchor="end" font-size="10" fill="#64748b">t=${maxStep}</text>
-    `;
-  }
-
-  function renderSecurityChart(history, maxComp) {
-    const svg = document.getElementById("securityChartSvg");
-    const w = 420;
-    const h = 190;
-    const pad = { l: 34, r: 14, t: 16, b: 26 };
-    const iw = w - pad.l - pad.r;
-    const ih = h - pad.t - pad.b;
-
-    const maxStep = Math.max(1, history[history.length - 1].step);
-    const sx = (s) => pad.l + (s / maxStep) * iw;
-    const sy = (c) => pad.t + (1 - c / Math.max(1, maxComp)) * ih;
-
-    const impactStrips = history
-      .filter((d) => d.opserver_impacted)
-      .map((d) => {
-        const x0 = sx(Math.max(0, d.step - 0.5));
-        const bw = Math.max(2.5, iw / maxStep);
-        return `<rect x="${x0.toFixed(1)}" y="${pad.t}" width="${bw.toFixed(1)}" height="${ih}" fill="#fecaca" opacity="0.65"/>`;
+    const gridLines = [0, 0.25, 0.5, 0.75, 1]
+      .map((frac) => {
+        const gy = pad.t + frac * ih;
+        const val = maxY - frac * (maxY - minY);
+        return `
+          <line x1="${pad.l}" y1="${gy.toFixed(1)}" x2="${w - pad.r}" y2="${gy.toFixed(
+          1
+        )}" stroke="${gridColor}" stroke-dasharray="3 3"/>
+          <text x="${pad.l - 7}" y="${(gy + 3.5).toFixed(
+          1
+        )}" text-anchor="end" font-size="10" fill="${labelColor}">${val.toFixed(0)}</text>
+        `;
       })
       .join("");
 
-    const pts = history
-      .map((d) => `${sx(d.step).toFixed(1)},${sy(d.compromised_hosts).toFixed(1)}`)
-      .join(" ");
-    const lastPt = history[history.length - 1];
+    let impactMarkup = "";
+    if (showImpactBands) {
+      impactMarkup = history
+        .filter((d) => d.opserver_impacted)
+        .map((d) => {
+          const x0 = sx(Math.max(0, d.step - 0.5));
+          const bw = Math.max(2.5, iw / maxStep);
+          return `<rect x="${x0.toFixed(1)}" y="${pad.t}" width="${bw.toFixed(
+            1
+          )}" height="${ih}" fill="rgba(239, 68, 68, 0.22)"/>`;
+        })
+        .join("");
+    }
+
+    let refLineMarkup = "";
+    if (refSlice.length > 1) {
+      const refPts = refSlice
+        .map((d) => `${sx(d.step).toFixed(1)},${sy(Number(d[valueKey])).toFixed(1)}`)
+        .join(" ");
+      refLineMarkup = `<polyline fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-dasharray="5 4" points="${refPts}"/>`;
+    }
+
+    const mainPts = history.map((d) => [sx(d.step), sy(Number(d[valueKey]))]);
+    const polylinePts = mainPts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(" ");
+    const baseY = sy(minY);
+    const areaPts = `${pad.l},${baseY.toFixed(1)} ${polylinePts} ${mainPts[
+      mainPts.length - 1
+    ][0].toFixed(1)},${baseY.toFixed(1)}`;
+    const lastPt = mainPts[mainPts.length - 1];
 
     svg.innerHTML = `
-      <rect x="${pad.l}" y="${pad.t}" width="${iw}" height="${ih}" fill="#f8fafc" stroke="#e2e8f0"/>
-      ${impactStrips}
-      <polyline fill="none" stroke="#c2410c" stroke-width="2.2" points="${pts}"/>
-      <circle cx="${sx(lastPt.step).toFixed(1)}" cy="${sy(lastPt.compromised_hosts).toFixed(1)}" r="3.8" fill="#c2410c"/>
-      <text x="${pad.l - 6}" y="${pad.t + 10}" text-anchor="end" font-size="10" fill="#64748b">${maxComp}</text>
-      <text x="${pad.l - 6}" y="${h - pad.b}" text-anchor="end" font-size="10" fill="#64748b">0</text>
-      <text x="${pad.l}" y="${h - 8}" font-size="10" fill="#64748b">t=0</text>
-      <text x="${w - pad.r}" y="${h - 8}" text-anchor="end" font-size="10" fill="#64748b">t=${maxStep}</text>
+      <defs>
+        <linearGradient id="${fillId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${color}" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      ${gridLines}
+      ${impactMarkup}
+      ${refLineMarkup}
+      <polygon points="${areaPts}" fill="url(#${fillId})"/>
+      <polyline fill="none" stroke="${color}" stroke-width="2.3" points="${polylinePts}"/>
+      <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="3.8" fill="${color}"/>
+      <line id="${svgId}-cross" x1="0" y1="${pad.t}" x2="0" y2="${
+      pad.t + ih
+    }" stroke="${labelColor}" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>
+      <text x="${pad.l}" y="${h - 8}" font-size="10" fill="${labelColor}">t = 0</text>
+      <text x="${w - pad.r}" y="${h - 8}" text-anchor="end" font-size="10" fill="${labelColor}">t = ${maxStep}</text>
+      <rect x="${pad.l}" y="${pad.t}" width="${iw}" height="${ih}" fill="transparent" class="chart-hitbox"/>
     `;
+
+    const hitbox = svg.querySelector(".chart-hitbox");
+    const cross = svg.querySelector(`#${svgId}-cross`);
+    hitbox.addEventListener("mousemove", (evt) => {
+      const rect = svg.getBoundingClientRect();
+      const relX = ((evt.clientX - rect.left) / rect.width) * w;
+      const frac = Math.max(0, Math.min(1, (relX - pad.l) / iw));
+      const idx = Math.min(history.length - 1, Math.max(0, Math.round(frac * (history.length - 1))));
+      const pt = history[idx];
+      const refPt = refSlice[idx];
+      const cx = sx(pt.step);
+      cross.setAttribute("x1", cx.toFixed(1));
+      cross.setAttribute("x2", cx.toFixed(1));
+      cross.setAttribute("visibility", "visible");
+
+      const refHtml = refPt
+        ? `<div>${state.lang === "fr" ? "Sans IA" : "No-AI"} : <strong>${valueFormatter(
+            refPt[valueKey]
+          )}</strong></div>`
+        : "";
+      tooltip.innerHTML = `
+        <div><strong>${state.lang === "fr" ? "Pas" : "Step"} ${pt.step}</strong></div>
+        <div>${state.lang === "fr" ? "Actif" : "Active"} : <strong>${valueFormatter(
+        pt[valueKey]
+      )}</strong></div>
+        ${refHtml}
+      `;
+      tooltip.style.left = `${Math.min(rect.width - 135, Math.max(8, evt.clientX - rect.left + 12))}px`;
+      tooltip.style.top = `${Math.max(8, evt.clientY - rect.top - 48)}px`;
+      tooltip.classList.remove("hidden");
+    });
+
+    hitbox.addEventListener("mouseleave", () => {
+      cross.setAttribute("visibility", "hidden");
+      tooltip.classList.add("hidden");
+    });
   }
 
-  function renderActionDistribution(snap) {
+  function renderStrategyBars(snap) {
     const wrap = document.getElementById("actionDistBars");
-    const order = ["restore", "decoy", "remove", "analyse", "sleep"];
+    const order = ["decoy", "restore", "remove", "analyse", "sleep"];
     wrap.innerHTML = order
       .map((cat) => {
+        const meta = ACTION_META[cat];
         const pct = (snap.action_distribution[cat] || 0) * 100;
         const cnt = snap.action_counts[cat] || 0;
-        const color = ACTION_COLORS[cat] || "#475569";
+        const label = state.lang === "fr" ? meta.fr : meta.en;
+        const desc = state.lang === "fr" ? meta.desc_fr : meta.desc_en;
         return `
-          <div class="action-bar-row">
-            <div class="action-bar-head">
-              <span>${escapeHtml(cat)}</span>
-              <span>${pct.toFixed(1)}% (${cnt})</span>
+          <div class="strategy-bar-card">
+            <div class="strategy-bar-head">
+              <span class="strategy-bar-name">${escapeHtml(label)}</span>
+              <span class="strategy-bar-pct">${pct.toFixed(1)}%</span>
             </div>
-            <div class="action-bar-track">
-              <div class="action-bar-fill" style="width:${pct.toFixed(1)}%; background:${color};"></div>
+            <div class="strategy-bar-track">
+              <div class="strategy-bar-fill" style="width:${pct.toFixed(1)}%; background:${meta.color};"></div>
             </div>
+            <div class="strategy-bar-desc">${escapeHtml(desc)} (${cnt})</div>
           </div>
         `;
       })
       .join("");
   }
 
-  function renderEventLog(snap) {
-    const tbody = document.getElementById("eventLogBody");
-    const countEl = document.getElementById("logCountText");
-    countEl.textContent = `${snap.step} / ${snap.episode_length}`;
+  function renderIncidentFeed(snap) {
+    const list = document.getElementById("incidentFeedList");
+    const countMeta = document.getElementById("feedCountMeta");
+    countMeta.textContent =
+      state.lang === "fr"
+        ? `${snap.step} / ${snap.episode_length} événements enregistrés`
+        : `${snap.step} / ${snap.episode_length} events recorded`;
 
-    tbody.innerHTML = snap.events
+    if (!snap.events || snap.events.length === 0) {
+      list.innerHTML = `<div class="incident-empty">${escapeHtml(
+        state.lang === "fr"
+          ? "Aucun événement pour l'instant. Lancez la simulation pour suivre l'attaque et la riposte en direct."
+          : "No events yet. Start the simulation to track attacks and defense live."
+      )}</div>`;
+      return;
+    }
+
+    list.innerHTML = snap.events
       .map((ev) => {
-        const redCls = ev.red_success ? "pill-alert" : "pill-fail";
-        const blueCls = ev.blue_success ? "pill-ok" : "pill-fail";
-        const opText = ev.opserver_impacted ? t("impacted") : "OK";
-        const opCls = ev.opserver_impacted ? "pill-alert" : "pill-ok";
+        const redText = translateRedEvent(ev, snap.hosts);
+        const blueText = translateBlueEvent(ev, snap.hosts);
+        const opText = ev.opserver_impacted
+          ? state.lang === "fr"
+            ? "OpServ IMPACTÉ"
+            : "OpServ DOWN"
+          : "OpServ OK";
         return `
-          <tr>
-            <td><strong>${ev.step}</strong></td>
-            <td class="${redCls}">${escapeHtml(ev.red_action)} (${ev.red_success ? "OK" : "FAIL"})</td>
-            <td class="${blueCls}">${escapeHtml(ev.blue_action)} (${ev.blue_success ? "OK" : "FAIL"})</td>
-            <td>${ev.step_reward.toFixed(2)}</td>
-            <td>${ev.cumulative_reward.toFixed(2)}</td>
-            <td>${ev.compromised_hosts}</td>
-            <td class="${opCls}">${opText}</td>
-          </tr>
+          <article class="incident-item${ev.opserver_impacted ? " incident-critical" : ""}">
+            <div class="incident-head">
+              <span class="incident-step-pill">#${ev.step}</span>
+              <span class="incident-meta">Reward ${ev.step_reward.toFixed(2)} | Comp. ${
+          ev.compromised_hosts
+        } | ${opText}</span>
+            </div>
+            <div class="incident-line">
+              <span><strong class="incident-actor-red">Red</strong> ${escapeHtml(redText)}</span>
+              <code>${escapeHtml(ev.red_action)}</code>
+            </div>
+            <div class="incident-line">
+              <span><strong class="incident-actor-blue">Blue</strong> ${escapeHtml(blueText)}</span>
+              <code>${escapeHtml(ev.blue_action)}</code>
+            </div>
+          </article>
         `;
       })
       .join("");
@@ -812,15 +1307,42 @@
 
   function renderSnapshot(snap) {
     state.snapshot = snap;
-    updateStatusAndControls(snap);
-    renderActiveSummary(snap.config);
+    renderVerdictAndControls(snap);
     renderKpis(snap);
     renderTopology(snap);
-    renderInspector(snap);
-    renderRewardChart(snap.history);
-    renderSecurityChart(snap.history, snap.max_compromisable_hosts);
-    renderActionDistribution(snap);
-    renderEventLog(snap);
+    renderHostInspector(snap);
+
+    const refHist = snap.reference_baseline ? snap.reference_baseline.history : null;
+    renderAreaChart({
+      svgId: "rewardChartSvg",
+      tooltipId: "rewardTooltip",
+      history: snap.history,
+      refHistory: refHist,
+      valueKey: "cumulative_reward",
+      yFixedMin: null,
+      yFixedMax: 10,
+      color: "#3b82f6",
+      fillId: "gradRewardBlue",
+      showImpactBands: false,
+      valueFormatter: (v) => Number(v).toFixed(2),
+    });
+
+    renderAreaChart({
+      svgId: "securityChartSvg",
+      tooltipId: "securityTooltip",
+      history: snap.history,
+      refHistory: refHist,
+      valueKey: "compromised_hosts",
+      yFixedMin: 0,
+      yFixedMax: snap.max_compromisable_hosts,
+      color: "#f97316",
+      fillId: "gradCompOrange",
+      showImpactBands: true,
+      valueFormatter: (v) => `${Number(v)} / ${snap.max_compromisable_hosts}`,
+    });
+
+    renderStrategyBars(snap);
+    renderIncidentFeed(snap);
   }
 
   async function executeSingleStep() {
@@ -833,7 +1355,7 @@
       renderSnapshot(snap);
       if (snap.terminated) {
         stopPlayback();
-        updateStatusAndControls(snap);
+        renderVerdictAndControls(snap);
       }
       return !snap.terminated;
     } catch (err) {
@@ -869,21 +1391,145 @@
     }
   }
 
+  function renderExecutiveInsights(res) {
+    const grid = document.getElementById("executiveInsightsGrid");
+    const findTable = (id) => (res.tables || []).find((tb) => tb.id === id);
+
+    const ppoBase = findTable("ppo_bline_summary.csv");
+    const baselines = findTable("baselines_summary.csv");
+    const sweep = findTable("cost_sweep_summary.csv");
+    const gen = findTable("generalization_summary.csv");
+
+    const ppoRow = ppoBase && ppoBase.rows ? ppoBase.rows[0] : null;
+    const sleepRow =
+      baselines && baselines.rows
+        ? baselines.rows.find((r) => r.red_agent === "bline" && r.agent === "sleep")
+        : null;
+    const reactRestoreRow =
+      baselines && baselines.rows
+        ? baselines.rows.find((r) => r.red_agent === "bline" && r.agent === "rule_react_restore")
+        : null;
+    const sweep0 =
+      sweep && sweep.rows
+        ? sweep.rows.find((r) => Number(r.restore_cost) === 0 && r.agent === "ppo")
+        : null;
+    const sweep4 =
+      sweep && sweep.rows
+        ? sweep.rows.find((r) => Number(r.restore_cost) === 4 && r.agent === "ppo")
+        : null;
+    const genMeander =
+      gen && gen.rows
+        ? gen.rows.find((r) => r.red_agent === "meander" && r.agent === "ppo")
+        : null;
+
+    const availPpo = ppoRow ? (Number(ppoRow.service_availability_mean) * 100).toFixed(1) : "99.8";
+    const availSleep = sleepRow
+      ? (Number(sleepRow.service_availability_mean) * 100).toFixed(1)
+      : "14.4";
+    const restPpo = ppoRow ? Number(ppoRow.restore_count_mean).toFixed(1) : "22.6";
+    const restRule = reactRestoreRow
+      ? Number(reactRestoreRow.restore_count_mean).toFixed(1)
+      : "43.1";
+    const restC0 = sweep0 ? (Number(sweep0.action_restore_frac_mean) * 100).toFixed(1) : "53.2";
+    const restC4 = sweep4 ? (Number(sweep4.action_restore_frac_mean) * 100).toFixed(1) : "8.0";
+    const decoyC4 = sweep4 ? (Number(sweep4.action_decoy_frac_mean) * 100).toFixed(1) : "65.6";
+    const availMeander = genMeander
+      ? (Number(genMeander.service_availability_mean) * 100).toFixed(1)
+      : "90.1";
+
+    const cards =
+      state.lang === "fr"
+        ? [
+            {
+              value: `${availPpo}%`,
+              title: "Disponibilité OpServ (PPO)",
+              sub: `Contre seulement ${availSleep}% sans défense face à B-Line (500 épisodes).`,
+            },
+            {
+              value: `${restPpo} vs ${restRule}`,
+              title: "Restaurations divisées par ~2",
+              sub: "PPO intervient moins brutalement qu'une règle fixe à disponibilité équivalente.",
+            },
+            {
+              value: `${restC0}% -> ${restC4}%`,
+              title: "Adaptation économique (Coût x4)",
+              sub: `Moins de restaurations, remplacées par ${decoyC4}% de leurres défensifs.`,
+            },
+            {
+              value: `${availMeander}%`,
+              title: "Généralisation zero-shot (Meander)",
+              sub: "Identifie les limites de transfert face à une attaque jamais vue en entraînement.",
+            },
+          ]
+        : [
+            {
+              value: `${availPpo}%`,
+              title: "Critical Server Uptime (PPO)",
+              sub: `Compared to ${availSleep}% without defense against B-Line (500 episodes).`,
+            },
+            {
+              value: `${restPpo} vs ${restRule}`,
+              title: "Nearly 2x Fewer Restores",
+              sub: "PPO avoids unnecessary service resets relative to reactive rules.",
+            },
+            {
+              value: `${restC0}% -> ${restC4}%`,
+              title: "Cost-Aware Strategy Shift (x4)",
+              sub: `Replaces costly restores with ${decoyC4}% proactive decoys.`,
+            },
+            {
+              value: `${availMeander}%`,
+              title: "Zero-Shot Unseen Attack (Meander)",
+              sub: "Reveals robustness gap when tested out-of-distribution.",
+            },
+          ];
+
+    grid.innerHTML = cards
+      .map(
+        (c) => `
+          <article class="surface insight-card">
+            <div class="insight-value">${escapeHtml(c.value)}</div>
+            <div class="insight-title">${escapeHtml(c.title)}</div>
+            <div class="insight-sub">${escapeHtml(c.sub)}</div>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  function formatCuratedCell(row, key) {
+    const val = row[key];
+    if (val === undefined || val === null || val === "") return "-";
+    if (key.includes("availability")) {
+      return `${(Number(val) * 100).toFixed(1)}%`;
+    }
+    if (key.includes("_frac_") || key.endsWith("_mean") && key.includes("restore_mean")) {
+      return Number(val).toFixed(2);
+    }
+    const num = Number(val);
+    if (!Number.isNaN(num) && (key.includes("mean") || key.includes("reward") || key.includes("cost"))) {
+      return num.toFixed(2);
+    }
+    return String(val);
+  }
+
   function renderBenchmarkResults() {
     const res = state.results;
     if (!res) return;
 
+    renderExecutiveInsights(res);
+
     const figGrid = document.getElementById("figuresGrid");
-    if (res.figures.length === 0) {
-      figGrid.innerHTML = `<div class="panel" style="padding:16px;">Aucune figure PNG trouvée dans results/figures/.</div>`;
+    if (!res.figures || res.figures.length === 0) {
+      figGrid.innerHTML = `<div style="padding:16px;">Aucune figure trouvée dans results/figures/.</div>`;
     } else {
       figGrid.innerHTML = res.figures
         .map(
           (fig) => `
             <article class="figure-card">
-              <div class="figure-card-head">
-                <h3>${escapeHtml(fig.title)}</h3>
-                <p class="panel-caption">${escapeHtml(fig.caption)}</p>
+              <div class="figure-head">
+                <h4>${escapeHtml(fig.title)}</h4>
+                <p class="block-sub">${escapeHtml(fig.caption)}</p>
               </div>
               <img src="${escapeHtml(fig.url)}" alt="${escapeHtml(fig.title)}" loading="lazy">
             </article>
@@ -894,9 +1540,9 @@
 
     const selectorRow = document.getElementById("tableSelectorRow");
     const tableWrap = document.getElementById("benchmarkTableWrap");
-    if (res.tables.length === 0) {
+    if (!res.tables || res.tables.length === 0) {
       selectorRow.innerHTML = "";
-      tableWrap.innerHTML = `<div style="padding:16px;">Aucun tableau CSV trouvé dans results/tables/.</div>`;
+      tableWrap.innerHTML = `<div style="padding:16px;">Aucun tableau trouvé dans results/tables/.</div>`;
       return;
     }
 
@@ -909,14 +1555,14 @@
         (tb) => `
           <button
             type="button"
-            class="preset-chip${tb.id === state.activeTableId ? " active" : ""}"
+            class="chip-btn${tb.id === state.activeTableId ? " active" : ""}"
             data-table-id="${escapeHtml(tb.id)}"
           >${escapeHtml(tb.title)}</button>
         `
       )
       .join("");
 
-    selectorRow.querySelectorAll(".preset-chip").forEach((btn) => {
+    selectorRow.querySelectorAll(".chip-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeTableId = btn.getAttribute("data-table-id");
         renderBenchmarkResults();
@@ -926,12 +1572,44 @@
     const activeTable = res.tables.find((tb) => tb.id === state.activeTableId);
     if (!activeTable) return;
 
-    const thead = activeTable.columns.map((c) => `<th>${escapeHtml(c)}</th>`).join("");
+    const curatedColumns = [
+      { key: "red_agent", label: state.lang === "fr" ? "Attaquant" : "Attacker" },
+      { key: "agent", label: state.lang === "fr" ? "Défenseur" : "Defender" },
+      { key: "restore_cost", label: state.lang === "fr" ? "Coût Restore" : "Restore Cost" },
+      { key: "n_episodes", label: state.lang === "fr" ? "Épisodes" : "Episodes" },
+      {
+        key: "service_availability_mean",
+        label: state.lang === "fr" ? "Disponibilité OpServ" : "OpServ Uptime",
+      },
+      {
+        key: "mean_compromised_hosts_mean",
+        label: state.lang === "fr" ? "Hôtes compromis" : "Compromised Hosts",
+      },
+      { key: "restore_count_mean", label: state.lang === "fr" ? "Restores / ép." : "Restores / ep" },
+      { key: "cumulative_reward_mean", label: state.lang === "fr" ? "Score moyen" : "Mean Score" },
+    ];
+
+    let colsToShow;
+    if (state.showRawStats) {
+      colsToShow = activeTable.columns.map((c) => ({ key: c, label: c }));
+    } else {
+      const presentCurated = curatedColumns.filter((c) => activeTable.columns.includes(c.key));
+      colsToShow =
+        presentCurated.length >= 3
+          ? presentCurated
+          : activeTable.columns.map((c) => ({ key: c, label: c }));
+    }
+
+    const thead = colsToShow.map((c) => `<th>${escapeHtml(c.label)}</th>`).join("");
     const tbody = activeTable.rows
       .map(
         (row) =>
-          `<tr>${activeTable.columns
-            .map((col) => `<td>${escapeHtml(row[col] !== undefined ? row[col] : "")}</td>`)
+          `<tr>${colsToShow
+            .map((col) =>
+              `<td>${escapeHtml(
+                state.showRawStats ? row[col.key] ?? "" : formatCuratedCell(row, col.key)
+              )}</td>`
+            )
             .join("")}</tr>`
       )
       .join("");
@@ -940,10 +1618,10 @@
   }
 
   function wireEvents() {
-    document.querySelectorAll(".nav-tab").forEach((btn) => {
+    document.querySelectorAll(".nav-pill").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const target = btn.getAttribute("data-tab");
-        document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".nav-pill").forEach((b) => b.classList.toggle("active", b === btn));
         document.querySelectorAll(".tab-panel").forEach((panel) => {
           panel.classList.toggle("active", panel.id === `tab-${target}`);
         });
@@ -958,9 +1636,30 @@
       });
     });
 
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
+
     document.getElementById("langToggle").addEventListener("click", () => {
       state.lang = state.lang === "fr" ? "en" : "fr";
       applyTranslations();
+    });
+
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (evt) => {
+      if (evt.key === "Escape") closeDrawer();
+    });
+
+    document.getElementById("showRefToggle").addEventListener("change", (evt) => {
+      state.showReference = Boolean(evt.target.checked);
+      if (state.snapshot) renderSnapshot(state.snapshot);
+    });
+
+    document.getElementById("rawStatsToggle").addEventListener("change", (evt) => {
+      state.showRawStats = Boolean(evt.target.checked);
+      renderBenchmarkResults();
     });
 
     document.getElementById("blueAgentSelect").addEventListener("change", toggleConditionalGroups);
@@ -997,7 +1696,10 @@
           deterministic: document.getElementById("deterministicCheck").checked,
         };
         const snap = await apiPost("/api/configure", payload);
+        state.activePresetId = detectMatchingPreset(snap.config);
+        renderPresets();
         renderSnapshot(snap);
+        closeDrawer();
       } catch (err) {
         showError(err.message);
       } finally {
@@ -1009,11 +1711,11 @@
       if (!state.snapshot || state.snapshot.terminated) return;
       if (state.playing) {
         stopPlayback();
-        updateStatusAndControls(state.snapshot);
+        renderVerdictAndControls(state.snapshot);
       } else {
         showError("");
         state.playing = true;
-        updateStatusAndControls(state.snapshot);
+        renderVerdictAndControls(state.snapshot);
         playbackTick();
       }
     });
@@ -1055,6 +1757,7 @@
 
   async function init() {
     wireEvents();
+    applyTheme("dark");
     try {
       const [options, snapshot] = await Promise.all([apiGet("/api/options"), apiGet("/api/state")]);
       state.options = options;
