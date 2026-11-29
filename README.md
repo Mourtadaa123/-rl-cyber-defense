@@ -112,9 +112,21 @@ Measured local PPO throughput (`Windows`, `8` CPUs, `seed=42`, `cpu`):
 | `DummyVecEnv` (`n_envs=1`, `n_steps=2048`) | `51,200` | `329.80 s` | `155.25 steps/s` | `~53.7 min` |
 | `DummyVecEnv` (`n_envs=8`, `n_steps=256`) | `51,200` | `181.38 s` | `282.29 steps/s` | `~29.5 min` |
 
----
+### 4. Launch the Real-Time Interactive Web Interface
 
-## Tracked Metrics
+Explore live episodes interactively (select any trained PPO checkpoint, baseline heuristic, or Manual human control, switch attackers between `B-Line`, `Meander`, `Random`, or `PPO Attacker`, adjust `restore_cost`, inspect the 13-host CAGE 2 topology live, and browse benchmark figures and CSV tables):
+
+```bash
+python -m src.web.server --open-browser
+# Linux / macOS:
+bash scripts/run_web.sh
+# Windows PowerShell:
+powershell -ExecutionPolicy Bypass -File scripts/run_web.ps1
+```
+
+Then open `http://127.0.0.1:8080/` in your browser.
+
+---
 
 Every evaluation script exports episode-level and seed-aggregated metrics to `results/raw/` and `results/tables/`:
 
@@ -137,6 +149,7 @@ Every evaluation script exports episode-level and seed-aggregated metrics to `re
 | `src/training/` | Multi-seed PPO defender, best-response PPO attacker, and alternating training |
 | `src/evaluation/` | Multi-seed evaluation, restore-cost sweep, generalization, and CI/IQM metrics |
 | `src/viz/` | Learning curves, generalization heatmap, cost trade-off, and action distribution plots |
+| `src/web/` | Local interactive HTTP server and single-page web UI for real-time episode visualization |
 | `src/utils/` | Shared YAML config merging/validation and deterministic global seeding |
 | `scripts/` | Cross-platform setup, speed benchmark, single-seed, and full reproduction runners (`run_all.sh` / `.ps1`) |
 | `results/` | Raw CSV outputs (git-ignored), summary Markdown tables, and publication PNG figures |
