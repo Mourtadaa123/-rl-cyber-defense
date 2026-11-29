@@ -1,0 +1,5 @@
+seeds:
+  benchmark_seed: 42
+  smoke_seed: 42
+  eval_seed: 9999
+  train_seeds: [42, 101, 202, 303, 404]

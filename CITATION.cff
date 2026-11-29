@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this benchmark in your research, please cite it alongside CybORG++."
+title: "rl-cyber-defense: Reproducible PPO Cyber Defense Benchmark on MiniCAGE"
+type: software
+license: MIT
+authors:
+  - family-names: "Mourtada"
+    given-names: "Author"
+keywords:
+  - reinforcement-learning
+  - autonomous-cyber-defense
+  - ppo
+  - minicage
+  - cyborg
+  - cage-challenge-2
+references:
+  - type: article
+    title: "Cyborg++: An Enhanced Gym for the Development of Autonomous Cyber Agents"
+    authors:
+      - family-names: "Emerson"
+        given-names: "Harry"
+      - family-names: "Bates"
+        given-names: "Liz"
+      - family-names: "Hicks"
+        given-names: "Chris"
+      - family-names: "Mavroudis"
+        given-names: "Vasilios"
+    year: 2024
+    identifiers:
+      - type: other
+        value: "arXiv:2410.16324"

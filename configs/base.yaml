@@ -1,0 +1,39 @@
+experiment:
+  name: "ppo_cage2_baseline"
+  output_dir: "results/raw"
+  tables_dir: "results/tables"
+  figures_dir: "results/figures"
+  checkpoint_dir: "results/checkpoints"
+
+env:
+  backend: "minicage"
+  scenario: "cage2"
+  episode_length: 100
+  smoke_episode_length: 20
+  red_agent: "bline"
+  # SimplifiedCAGE hardcodes -1; minicage_wrapper adjusts reward dynamically.
+  restore_cost: 1.0
+  remove_bugs: true
+
+ppo:
+  policy: "MlpPolicy"
+  learning_rate: 0.0005
+  n_steps: 256
+  batch_size: 128
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  normalize_reward: true
+  # Calibrated from Step 2 benchmark (282.3 steps/s with DummyVecEnv n_envs=8 on CPU -> ~5.9 min/seed).
+  total_timesteps: 100000
+  benchmark_timesteps: 50000
+  n_envs: 8
+  device: "cpu"
+
+evaluation:
+  n_episodes: 100
+  deterministic: true
+  bootstrap_resamples: 2000
+  confidence_level: 0.95

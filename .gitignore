@@ -1,0 +1,46 @@
+# Byte-compiled / Python packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# External simulator clone (installed in Step 1 via scripts/setup_minicage)
+third_party/
+
+# Training artifacts, logs, and checkpoints
+results/checkpoints/
+*.zip
+*.pt
+*.pth
+*.ckpt
+tb_logs/
+tensorboard/
+wandb/
+mlruns/
+
+# Generated experiment outputs (reproducible via scripts/)
+# Track lightweight PNG figures and Markdown tables for GitHub display; ignore raw CSVs/PDFs.
+results/raw/*.csv
+results/raw/*.json
+results/tables/*.csv
+results/figures/*.pdf
+results/figures/*.svg
+
+# Test / lint / IDE caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

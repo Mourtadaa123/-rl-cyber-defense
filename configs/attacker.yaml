@@ -1,0 +1,32 @@
+experiment:
+  name: "ppo_attacker_vs_bline_def"
+  output_dir: "results/raw"
+  checkpoint_dir: "results/checkpoints"
+
+env:
+  backend: "minicage"
+  scenario: "cage2"
+  episode_length: 100
+  remove_bugs: true
+  defender_checkpoint: "results/checkpoints/ppo_cage2_baseline_seed42.zip"
+  invalid_action_penalty: 0.05
+
+ppo:
+  policy: "MlpPolicy"
+  learning_rate: 0.0005
+  n_steps: 256
+  batch_size: 128
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  normalize_reward: true
+  total_timesteps: 100000
+  n_envs: 8
+  device: "cpu"
+
+evaluation:
+  n_episodes: 10
+  eval_freq: 20000
+  deterministic: true

@@ -1,0 +1,5 @@
+experiment:
+  name: "ppo_cage2_cost_low"
+
+env:
+  restore_cost: 0.25
