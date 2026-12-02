@@ -7,11 +7,12 @@
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body data-theme="dark">
+
   <!-- TOP NAVIGATION -->
   <header class="topbar">
     <div class="topbar-brand">
       <div class="brand-emblem" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
           <path d="M12 2.5L4.5 5.8V11.6C4.5 16.5 7.7 20.6 12 21.8C16.3 20.6 19.5 16.5 19.5 11.6V5.8L12 2.5Z" stroke="currentColor" stroke-width="1.8"/>
           <path d="M9 12L11 14L15.2 9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -21,26 +22,26 @@
           <span class="brand-title">CyberShield RL</span>
           <span class="brand-badge">MiniCAGE CAGE-2</span>
         </div>
-        <div class="brand-subtitle" data-i18n="brandSubtitle">Centre de commandement cyberdéfense autonome</div>
+        <div class="brand-subtitle" data-i18n="brandSubtitle">Centre de commandement cyberd&eacute;fense autonome</div>
       </div>
     </div>
 
     <nav class="nav-pills" aria-label="Navigation">
-      <button class="nav-pill active" data-tab="live" data-i18n="tabLive">Vue Exécutive &amp; Live</button>
+      <button class="nav-pill active" data-tab="live" data-i18n="tabLive">Vue Ex&eacute;cutive &amp; Live</button>
       <button class="nav-pill" data-tab="results" data-i18n="tabResults">Performances &amp; ROI</button>
-      <button class="nav-pill" data-tab="reference" data-i18n="tabReference">Architecture &amp; Modèle</button>
+      <button class="nav-pill" data-tab="reference" data-i18n="tabReference">Architecture &amp; Mod&egrave;le</button>
     </nav>
 
     <div class="topbar-actions">
-      <span id="posturePill" class="posture-pill posture-ready">PRÊT</span>
+      <span id="posturePill" class="posture-pill posture-ready">PR&Ecirc;T</span>
       <button id="openDrawerBtn" class="btn btn-outline btn-sm" type="button">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           <circle cx="9" cy="6" r="2.2" fill="currentColor"/>
           <circle cx="15" cy="12" r="2.2" fill="currentColor"/>
           <circle cx="10" cy="18" r="2.2" fill="currentColor"/>
         </svg>
-        <span data-i18n="btnExpertSettings">Réglages experts</span>
+        <span data-i18n="btnExpertSettings">R&eacute;glages experts</span>
       </button>
       <button id="themeToggle" class="btn btn-outline btn-sm" type="button" data-i18n="btnThemeLight">Clair</button>
       <button id="langToggle" class="btn btn-outline btn-sm" type="button">EN</button>
@@ -48,41 +49,65 @@
   </header>
 
   <main class="shell">
-    <!-- TAB 1: EXECUTIVE LIVE COMMAND CENTER -->
+
+    <!-- ============ TAB 1 : EXECUTIVE LIVE ============ -->
     <section id="tab-live" class="tab-panel active">
-      <!-- SCENARIO PRESET RIBBON -->
-      <section class="presets-section">
-        <div class="presets-header">
-          <div>
-            <span class="micro-label" data-i18n="presetsKicker">SCÉNARIOS DE DÉMONSTRATION</span>
-            <span id="activePresetDesc" class="preset-desc"></span>
-          </div>
+
+      <!-- UNIFIED SCENARIO BAR -->
+      <section class="surface scenario-bar">
+        <div class="scenario-bar-head">
+          <span class="micro-label" data-i18n="presetsKicker">SC&Eacute;NARIOS DE D&Eacute;MONSTRATION</span>
           <span id="activeModelTag" class="model-tag"></span>
         </div>
-        <div id="presetCardsRow" class="presets-grid"></div>
+        <div id="presetCardsRow" class="preset-pills"></div>
+        <div class="scenario-context">
+          <span class="scenario-context-dot" aria-hidden="true"></span>
+          <span id="activePresetDesc" class="preset-desc"></span>
+        </div>
       </section>
 
-      <!-- EXECUTIVE VERDICT & TRANSPORT BAR -->
+      <!-- EXECUTIVE VERDICT + TRANSPORT -->
       <section class="surface verdict-bar">
         <div class="verdict-left">
           <div class="verdict-kicker-row">
             <span id="verdictBadge" class="verdict-badge badge-healthy" data-i18n="verdictReady">EN ATTENTE</span>
             <span class="verdict-step-meta" id="verdictMeta">Pas 0 / 100</span>
           </div>
-          <h1 id="verdictHeadline" class="verdict-headline">Infrastructure prête pour la simulation</h1>
+          <h1 id="verdictHeadline" class="verdict-headline">Infrastructure pr&ecirc;te pour la simulation</h1>
           <p id="verdictNarrative" class="verdict-narrative">
-            Sélectionnez un scénario ci-dessus puis cliquez sur Démarrer pour observer la cyberattaque et la riposte en temps réel.
+            S&eacute;lectionnez un sc&eacute;nario ci-dessus puis cliquez sur D&eacute;marrer pour observer la cyberattaque et la riposte en temps r&eacute;el.
           </p>
         </div>
 
         <div class="verdict-controls">
           <div class="transport-row">
             <button id="playPauseBtn" class="btn btn-primary" type="button">
-              <span id="playPauseLabel" data-i18n="btnPlay">Démarrer</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"/>
+              </svg>
+              <span id="playPauseLabel" data-i18n="btnPlay">D&eacute;marrer</span>
             </button>
-            <button id="stepBtn" class="btn btn-secondary" type="button" data-i18n="btnStep">Pas +1</button>
-            <button id="finishBtn" class="btn btn-secondary" type="button" data-i18n="btnFinish">Terminer</button>
-            <button id="resetBtn" class="btn btn-outline" type="button" data-i18n="btnReset">Réinitialiser</button>
+            <button id="stepBtn" class="btn btn-secondary" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="5,5 15,12 5,19" fill="currentColor" stroke="none"/>
+                <line x1="18" y1="5" x2="18" y2="19"/>
+              </svg>
+              <span data-i18n="btnStep">Pas +1</span>
+            </button>
+            <button id="finishBtn" class="btn btn-secondary" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="4,6 13,12 4,18"/>
+                <polygon points="13,6 22,12 13,18"/>
+              </svg>
+              <span data-i18n="btnFinish">Terminer</span>
+            </button>
+            <button id="resetBtn" class="btn btn-outline" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span data-i18n="btnReset">R&eacute;initialiser</span>
+            </button>
           </div>
           <div class="transport-meta-row">
             <label class="speed-label">
@@ -96,10 +121,10 @@
               </select>
             </label>
             <div class="progress-inline">
-              <span id="stepCounterText">0 / 100</span>
               <div class="progress-track">
                 <div id="stepProgressBar" class="progress-fill" style="width: 0%"></div>
               </div>
+              <span id="stepCounterText">0 / 100</span>
             </div>
           </div>
         </div>
@@ -108,21 +133,21 @@
       <!-- ERROR BANNER -->
       <div id="globalErrorBox" class="alert-error hidden" role="alert"></div>
 
-      <!-- 4 EXECUTIVE KPIS -->
+      <!-- 4 EXECUTIVE KPI CARDS -->
       <section class="kpi-grid">
         <article class="surface kpi-card kpi-accent-green">
           <div class="kpi-top">
-            <span class="micro-label" data-i18n="kpiAvailTitle">DISPONIBILITÉ CRITIQUE (OPSERV)</span>
-            <span id="kpiOpServerPill" class="mini-pill mini-pill-ok">Opérationnel</span>
+            <span class="micro-label" data-i18n="kpiAvailTitle">DISPONIBILIT&Eacute; CRITIQUE (OPSERV)</span>
+            <span id="kpiOpServerPill" class="mini-pill mini-pill-ok">Op&eacute;rationnel</span>
           </div>
           <div class="kpi-value" id="kpiAvailability">100.0%</div>
-          <div class="kpi-compare" id="kpiAvailCompare">Sans IA (même attaque) : --</div>
+          <div class="kpi-compare" id="kpiAvailCompare">Sans IA (m&ecirc;me attaque) : --</div>
         </article>
 
         <article class="surface kpi-card kpi-accent-amber">
           <div class="kpi-top">
             <span class="micro-label" data-i18n="kpiCompTitle">MACHINES COMPROMISES</span>
-            <span id="kpiFirstCompPill" class="mini-pill mini-pill-muted">1er accès : -</span>
+            <span id="kpiFirstCompPill" class="mini-pill mini-pill-muted">1er acc&egrave;s : -</span>
           </div>
           <div class="kpi-value" id="kpiCompromised">0 / 12</div>
           <div class="kpi-compare" id="kpiCompCompare">Moyenne : 0.00 | Max : 0</div>
@@ -131,156 +156,197 @@
         <article class="surface kpi-card kpi-accent-blue">
           <div class="kpi-top">
             <span class="micro-label" data-i18n="kpiRestoreTitle">RESTAURATIONS &amp; LEURRES</span>
-            <span id="kpiCostPill" class="mini-pill mini-pill-muted">Coût : 1.00</span>
+            <span id="kpiCostPill" class="mini-pill mini-pill-muted">Co&ucirc;t : 1.00</span>
           </div>
           <div class="kpi-value" id="kpiRestores">0</div>
-          <div class="kpi-compare" id="kpiDecoySummary">Leurres déployés : 0 | Dernier pas : 0.00</div>
+          <div class="kpi-compare" id="kpiDecoySummary">Leurres d&eacute;ploy&eacute;s : 0 | Nettoyages : 0</div>
         </article>
 
         <article class="surface kpi-card kpi-accent-indigo">
           <div class="kpi-top">
-            <span class="micro-label" data-i18n="kpiScoreTitle">IMPACT OPÉRATIONNEL CUMULÉ</span>
-            <span id="kpiRoiPill" class="mini-pill mini-pill-ok">Référence active</span>
+            <span class="micro-label" data-i18n="kpiScoreTitle">IMPACT OP&Eacute;RATIONNEL CUMUL&Eacute;</span>
+            <span id="kpiRoiPill" class="mini-pill mini-pill-ok">R&eacute;f&eacute;rence active</span>
           </div>
           <div class="kpi-value" id="kpiCumReward">0.00</div>
-          <div class="kpi-compare" id="kpiScoreCompare">0 = idéal | Sans IA : 0.00</div>
+          <div class="kpi-compare" id="kpiScoreCompare">0 = id&eacute;al | Sans IA : 0.00</div>
         </article>
       </section>
 
-      <!-- MAIN 12-COL COMMAND GRID -->
-      <section class="command-grid">
-        <!-- LEFT 8 COLS: NETWORK TOPOLOGY + CHARTS -->
-        <div class="command-main">
-          <!-- NETWORK TOPOLOGY -->
-          <div class="surface block-card">
+      <!-- CONTENT SUB-NAVIGATION -->
+      <div class="subnav-row">
+        <nav class="content-nav" aria-label="Vues de simulation">
+          <button class="sub-pill active" data-subtab="network" data-i18n="subNetwork">Topologie &amp; Contr&ocirc;le</button>
+          <button class="sub-pill" data-subtab="charts" data-i18n="subCharts">Graphiques &amp; Strat&eacute;gie</button>
+          <button class="sub-pill" data-subtab="feed">
+            <span data-i18n="subFeed">Journal des incidents</span>
+            <span id="feedTabBadge" class="sub-badge">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- SUB-PANEL 1: NETWORK TOPOLOGY (LEFT) + INSPECTOR & LIVE MINI-FEED (RIGHT) -->
+      <div id="subtab-network" class="sub-panel active">
+        <div class="workspace-split">
+          <!-- LEFT: TOPOLOGY CANVAS -->
+          <div class="surface block-card workspace-map">
             <div class="block-header">
               <div>
-                <h2 data-i18n="topoTitle">Architecture réseau d'entreprise (3 zones / 13 hôtes)</h2>
+                <h2 data-i18n="topoTitle">Architecture r&eacute;seau d'entreprise (3 zones / 13 h&ocirc;tes)</h2>
                 <p class="block-sub" data-i18n="topoSub">
-                  Cliquez sur une machine pour comparer l'état réel de sécurité et ce que détecte l'agent Blue.
+                  Cliquez sur une machine pour inspecter son &eacute;tat r&eacute;el et la t&eacute;l&eacute;m&eacute;trie Blue.
                 </p>
               </div>
               <div id="lastStepTags" class="step-tags"></div>
             </div>
-
             <div class="topology-canvas-wrap">
-              <svg id="topologySvg" viewBox="0 0 880 410" role="img" aria-label="Topologie réseau d'entreprise"></svg>
+              <svg id="topologySvg" viewBox="0 0 880 410" role="img" aria-label="Topologie r&eacute;seau d'entreprise"></svg>
             </div>
-
             <div class="legend-strip">
-              <span class="legend-item"><i class="dot dot-clean"></i><span data-i18n="stClean">Protégé</span></span>
-              <span class="legend-item"><i class="dot dot-scanned"></i><span data-i18n="stScanned">Repéré / Scanné</span></span>
-              <span class="legend-item"><i class="dot dot-compromised"></i><span data-i18n="stCompromised">Accès Utilisateur</span></span>
-              <span class="legend-item"><i class="dot dot-privileged"></i><span data-i18n="stPrivileged">Accès Administrateur</span></span>
-              <span class="legend-item"><i class="dot dot-impacted"></i><span data-i18n="stImpacted">Service Impacté</span></span>
+              <span class="legend-item"><i class="dot dot-clean"></i><span data-i18n="stClean">Prot&eacute;g&eacute;</span></span>
+              <span class="legend-item"><i class="dot dot-scanned"></i><span data-i18n="stScanned">Rep&eacute;r&eacute; / Scann&eacute;</span></span>
+              <span class="legend-item"><i class="dot dot-compromised"></i><span data-i18n="stCompromised">Acc&egrave;s Utilisateur</span></span>
+              <span class="legend-item"><i class="dot dot-privileged"></i><span data-i18n="stPrivileged">Acc&egrave;s Administrateur</span></span>
+              <span class="legend-item"><i class="dot dot-impacted"></i><span data-i18n="stImpacted">Service Impact&eacute;</span></span>
               <span class="legend-item"><i class="dot dot-decoy"></i><span data-i18n="stDecoy">Leurre actif</span></span>
               <span class="legend-item"><i class="halo-red"></i><span data-i18n="stRedTarget">Cible attaque</span></span>
-              <span class="legend-item"><i class="halo-blue"></i><span data-i18n="stBlueTarget">Action défense</span></span>
-            </div>
-
-            <!-- CONTEXTUAL HOST DETAIL BAR -->
-            <div id="hostDetailStrip" class="host-detail-strip"></div>
-          </div>
-
-          <!-- INTERACTIVE CHARTS -->
-          <div class="charts-two-col">
-            <div class="surface block-card">
-              <div class="block-header">
-                <div>
-                  <h3 data-i18n="chartScoreTitle">Impact opérationnel cumulé (Score Blue)</h3>
-                  <p class="block-sub" data-i18n="chartScoreSub">Plus la courbe reste haute (proche de 0), plus les pertes sont limitées.</p>
-                </div>
-                <label class="inline-check">
-                  <input id="showRefToggle" type="checkbox" checked>
-                  <span data-i18n="lblShowRef">Courbe Sans IA</span>
-                </label>
-              </div>
-              <div class="chart-wrap">
-                <svg id="rewardChartSvg" viewBox="0 0 480 220"></svg>
-                <div id="rewardTooltip" class="chart-tooltip hidden"></div>
-              </div>
-            </div>
-
-            <div class="surface block-card">
-              <div class="block-header">
-                <div>
-                  <h3 data-i18n="chartSecTitle">Machines compromises au fil du temps</h3>
-                  <p class="block-sub" data-i18n="chartSecSub">Les zones rouges signalent une interruption du serveur critique OpServ.</p>
-                </div>
-              </div>
-              <div class="chart-wrap">
-                <svg id="securityChartSvg" viewBox="0 0 480 220"></svg>
-                <div id="securityTooltip" class="chart-tooltip hidden"></div>
-              </div>
+              <span class="legend-item"><i class="halo-blue"></i><span data-i18n="stBlueTarget">Action d&eacute;fense</span></span>
             </div>
           </div>
 
-          <!-- STRATEGY DISTRIBUTION -->
+          <!-- RIGHT: CONTEXTUAL INSPECTOR + LATEST LIVE ACTIVITY -->
+          <aside class="workspace-side">
+            <div class="surface block-card">
+              <div id="hostDetailStrip" class="host-inspector-body"></div>
+            </div>
+
+            <div class="surface block-card">
+              <div class="block-header block-header-compact">
+                <div>
+                  <h3 data-i18n="miniFeedTitle">Activit&eacute; r&eacute;cente en direct</h3>
+                </div>
+                <button id="openFullFeedBtn" class="btn btn-outline btn-xs" type="button" data-i18n="btnOpenFullFeed">
+                  Journal complet
+                </button>
+              </div>
+              <div id="liveMiniFeed" class="mini-feed-list"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2: CHARTS & STRATEGY -->
+      <div id="subtab-charts" class="sub-panel">
+        <div class="charts-two-col">
           <div class="surface block-card">
             <div class="block-header">
               <div>
-                <h3 data-i18n="strategyTitle">Stratégie décisionnelle du défenseur sur l'épisode</h3>
-                <p class="block-sub" data-i18n="strategySub">
-                  Montre l'arbitrage concret entre restaurations coûteuses, leurres préventifs et surveillance.
-                </p>
+                <h3 data-i18n="chartScoreTitle">Impact op&eacute;rationnel cumul&eacute; (Score Blue)</h3>
+                <p class="block-sub" data-i18n="chartScoreSub">Plus la courbe reste haute (proche de 0), plus les pertes sont limit&eacute;es.</p>
+              </div>
+              <label class="inline-check">
+                <input id="showRefToggle" type="checkbox" checked>
+                <span data-i18n="lblShowRef">Courbe Sans IA</span>
+              </label>
+            </div>
+            <div class="chart-legend-strip">
+              <span class="chart-legend-item"><i class="line-solid-blue"></i><span data-i18n="legActiveDef">D&eacute;fense active</span></span>
+              <span class="chart-legend-item"><i class="line-dashed-gray"></i><span data-i18n="legNoAiRef">Sans IA (Sleep)</span></span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="rewardChartSvg" viewBox="0 0 480 230"></svg>
+              <div id="rewardTooltip" class="chart-tooltip hidden"></div>
+            </div>
+          </div>
+
+          <div class="surface block-card">
+            <div class="block-header">
+              <div>
+                <h3 data-i18n="chartSecTitle">Machines compromises au fil du temps</h3>
+                <p class="block-sub" data-i18n="chartSecSub">Les zones rouges signalent une interruption du serveur critique OpServ.</p>
               </div>
             </div>
-            <div id="actionDistBars" class="strategy-bars-grid"></div>
+            <div class="chart-legend-strip">
+              <span class="chart-legend-item"><i class="line-solid-orange"></i><span data-i18n="legActiveComp">H&ocirc;tes compromis</span></span>
+              <span class="chart-legend-item"><i class="line-dashed-gray"></i><span data-i18n="legNoAiRef">Sans IA (Sleep)</span></span>
+              <span class="chart-legend-item"><i class="band-red"></i><span data-i18n="legOpImpact">OpServ impact&eacute;</span></span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="securityChartSvg" viewBox="0 0 480 230"></svg>
+              <div id="securityTooltip" class="chart-tooltip hidden"></div>
+            </div>
           </div>
         </div>
 
-        <!-- RIGHT 4 COLS: PLAIN-LANGUAGE INCIDENT FEED -->
-        <aside class="surface incident-panel">
+        <!-- STRATEGY DISTRIBUTION -->
+        <div class="surface block-card strategy-section">
           <div class="block-header">
             <div>
-              <h2 data-i18n="feedTitle">Journal des incidents en temps réel</h2>
-              <p class="block-sub" id="feedCountMeta">0 événement enregistré</p>
+              <h3 data-i18n="strategyTitle">Strat&eacute;gie d&eacute;cisionnelle du d&eacute;fenseur sur l'&eacute;pisode</h3>
+              <p class="block-sub" data-i18n="strategySub">
+                Arbitrage concret entre restaurations co&ucirc;teuses, leurres pr&eacute;ventifs et surveillance.
+              </p>
+            </div>
+          </div>
+          <div id="actionDistBars" class="strategy-bars-grid"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 3: FULL INCIDENT FEED -->
+      <div id="subtab-feed" class="sub-panel">
+        <div class="surface block-card feed-card">
+          <div class="block-header block-header-wrap">
+            <div>
+              <h2 data-i18n="feedTitle">Journal des incidents en temps r&eacute;el</h2>
+              <p class="block-sub" id="feedCountMeta">0 &eacute;v&eacute;nement enregistr&eacute;</p>
+            </div>
+            <div class="chip-row" id="feedFilterRow">
+              <button type="button" class="chip-btn active" data-feed-filter="all" data-i18n="fltAll">Tous</button>
+              <button type="button" class="chip-btn" data-feed-filter="critical" data-i18n="fltCritical">Alertes OpServ</button>
+              <button type="button" class="chip-btn" data-feed-filter="actions" data-i18n="fltActions">Restores &amp; Leurres</button>
             </div>
           </div>
           <div id="incidentFeedList" class="incident-feed-list"></div>
-        </aside>
-      </section>
+        </div>
+      </div>
+
     </section>
 
-    <!-- TAB 2: EXECUTIVE BENCHMARK & ROI -->
+    <!-- ============ TAB 2 : BENCHMARKS & ROI ============ -->
     <section id="tab-results" class="tab-panel">
       <div class="results-stack">
         <div class="surface block-card results-intro">
           <div>
-            <h2 data-i18n="resHeading">Preuves expérimentales et retour sur investissement (Multi-Seeds)</h2>
+            <h2 data-i18n="resHeading">Preuves exp&eacute;rimentales et retour sur investissement (Multi-Seeds)</h2>
             <p class="block-sub" data-i18n="resSubheading">
-              Synthèse évaluée sur 5 graines PPO (500 épisodes par condition) et 100 épisodes par baseline de référence.
+              Synth&egrave;se &eacute;valu&eacute;e sur 5 graines PPO (500 &eacute;pisodes par condition) et 100 &eacute;pisodes par baseline de r&eacute;f&eacute;rence.
             </p>
           </div>
         </div>
 
-        <!-- 4 EXECUTIVE INSIGHT CARDS -->
         <div id="executiveInsightsGrid" class="insights-grid"></div>
 
-        <!-- CLEAN EXECUTIVE TABLE + FULL STATS TOGGLE -->
         <div class="surface block-card">
           <div class="block-header block-header-wrap">
             <div>
-              <h3 data-i18n="tablesHeading">Comparatif synthétique des stratégies</h3>
-              <p class="block-sub" data-i18n="tablesSubheading">Vue dirigeant épurée issue directement des journaux d'évaluation CSV.</p>
+              <h3 data-i18n="tablesHeading">Comparatif synth&eacute;tique des strat&eacute;gies</h3>
+              <p class="block-sub" data-i18n="tablesSubheading">Vue dirigeant &eacute;pur&eacute;e issue directement des journaux d'&eacute;valuation CSV.</p>
             </div>
             <div class="table-controls">
               <div id="tableSelectorRow" class="chip-row"></div>
               <label class="inline-check">
                 <input id="rawStatsToggle" type="checkbox">
-                <span data-i18n="lblRawStats">Colonnes statistiques complètes (IQM, IC 95%)</span>
+                <span data-i18n="lblRawStats">Colonnes statistiques compl&egrave;tes (IQM, IC 95%)</span>
               </label>
             </div>
           </div>
           <div id="benchmarkTableWrap" class="table-scroll"></div>
         </div>
 
-        <!-- FIGURES GALLERY -->
         <div class="surface block-card">
           <div class="block-header">
             <div>
               <h3 data-i18n="figuresHeading">Courbes et analyses scientifiques</h3>
-              <p class="block-sub" data-i18n="figuresSubheading">Figures générées automatiquement à partir des données brutes du benchmark.</p>
+              <p class="block-sub" data-i18n="figuresSubheading">Cliquez sur une figure pour l'agrandir en plein &eacute;cran pendant la pr&eacute;sentation.</p>
             </div>
           </div>
           <div id="figuresGrid" class="figures-grid"></div>
@@ -288,50 +354,106 @@
       </div>
     </section>
 
-    <!-- TAB 3: ARCHITECTURE & MODEL REFERENCE -->
+    <!-- ============ TAB 3 : ARCHITECTURE & MODEL ============ -->
     <section id="tab-reference" class="tab-panel">
-      <div class="reference-grid">
-        <article class="surface ref-card">
-          <div class="ref-tag">01 / TOPOLOGIE</div>
-          <h2 data-i18n="refZoneTitle">Réseau d'entreprise cloisonné en 3 zones</h2>
-          <p class="ref-text" data-i18n="refZoneBody">
-            L'infrastructure modélise 13 machines réparties en 3 niveaux de sensibilité : la zone Bureautique (user0 à user4), la zone Enterprise hébergeant les serveurs applicatifs (def, ent0 à ent2), et la zone de Production Critique contenant le serveur OpServ. L'attaquant démarre toujours avec un accès compromis sur user0 et cherche à pivoter jusqu'à OpServ.
-          </p>
-        </article>
+      <div class="results-stack">
+        <div class="reference-grid">
+          <article class="surface ref-card">
+            <div class="ref-tag">01 / TOPOLOGIE</div>
+            <h2 data-i18n="refZoneTitle">R&eacute;seau d'entreprise cloisonn&eacute; en 3 zones</h2>
+            <p class="ref-text" data-i18n="refZoneBody">
+              L'infrastructure mod&eacute;lise 13 machines r&eacute;parties en 3 niveaux de sensibilit&eacute; : la zone Bureautique (user0 &agrave; user4), la zone Enterprise h&eacute;bergeant les serveurs applicatifs (def, ent0 &agrave; ent2), et la zone de Production Critique contenant le serveur OpServ. L'attaquant d&eacute;marre toujours avec un acc&egrave;s compromis sur user0 et cherche &agrave; pivoter jusqu'&agrave; OpServ.
+            </p>
+          </article>
 
-        <article class="surface ref-card">
-          <div class="ref-tag">02 / ÉCONOMIE</div>
-          <h2 data-i18n="refCostTitle">Arbitrage Sécurité vs Coût opérationnel (restore_cost)</h2>
-          <p class="ref-text" data-i18n="refCostBody">
-            Une restauration complète (Restore) nettoie une machine compromise mais interrompt le service et coûte cher (paramètre restore_cost de 0 à 4). Chaque impact sur OpServ pénalise lourdement (-10 par pas). Sous contrainte budgétaire forte, l'agent PPO apprend automatiquement à limiter les restaurations et à déployer davantage de leurres défensifs (Decoy).
-          </p>
-        </article>
+          <article class="surface ref-card">
+            <div class="ref-tag">02 / &Eacute;CONOMIE</div>
+            <h2 data-i18n="refCostTitle">Arbitrage S&eacute;curit&eacute; vs Co&ucirc;t op&eacute;rationnel (restore_cost)</h2>
+            <p class="ref-text" data-i18n="refCostBody">
+              Une restauration compl&egrave;te (Restore) nettoie une machine compromise mais interrompt le service et co&ucirc;te cher (param&egrave;tre restore_cost de 0 &agrave; 4). Chaque impact sur OpServ p&eacute;nalise lourdement (-10 par pas). Sous contrainte budg&eacute;taire forte, l'agent PPO apprend automatiquement &agrave; limiter les restaurations et &agrave; d&eacute;ployer davantage de leurres d&eacute;fensifs (Decoy).
+            </p>
+          </article>
 
-        <article class="surface ref-card">
-          <div class="ref-tag">03 / RÉALISME</div>
-          <h2 data-i18n="refObsTitle">Observabilité partielle et Généralisation</h2>
-          <p class="ref-text" data-i18n="refObsBody">
-            Contrairement à un système omniscient, le défenseur Blue ne perçoit qu'un vecteur partiel de 78 signaux bruités (alertes de scan et processus suspects). Il doit combiner Analyse, leurres et restauration ciblée, puis démontrer sa robustesse face à des attaquants jamais rencontrés comme Meander ou un attaquant adaptatif entraîné par RL.
-          </p>
-        </article>
+          <article class="surface ref-card">
+            <div class="ref-tag">03 / R&Eacute;ALISME</div>
+            <h2 data-i18n="refObsTitle">Observabilit&eacute; partielle et G&eacute;n&eacute;ralisation</h2>
+            <p class="ref-text" data-i18n="refObsBody">
+              Contrairement &agrave; un syst&egrave;me omniscient, le d&eacute;fenseur Blue ne per&ccedil;oit qu'un vecteur partiel de 78 signaux bruit&eacute;s (alertes de scan et processus suspects). Il doit combiner Analyse, leurres et restauration cibl&eacute;e, puis d&eacute;montrer sa robustesse face &agrave; des attaquants jamais rencontr&eacute;s comme Meander ou un attaquant adaptatif entra&icirc;n&eacute; par RL.
+            </p>
+          </article>
+        </div>
+
+        <div class="surface block-card">
+          <div class="block-header">
+            <div>
+              <h3 data-i18n="specHeading">Sp&eacute;cifications techniques du benchmark MiniCAGE (CAGE-2)</h3>
+              <p class="block-sub" data-i18n="specSubheading">Param&egrave;tres exacts du MDP impl&eacute;ment&eacute;s dans le simulateur.</p>
+            </div>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <span class="micro-label" data-i18n="specObsLbl">Espace d'observation Blue</span>
+              <strong>Box(78,) float32</strong>
+              <span class="spec-note" data-i18n="specObsDesc">Activit&eacute;, alertes de s&eacute;curit&eacute;, m&eacute;moire de scan et leurres restants</span>
+            </div>
+            <div class="spec-cell">
+              <span class="micro-label" data-i18n="specActLbl">Espace d'action Blue</span>
+              <strong>Discrete(53)</strong>
+              <span class="spec-note" data-i18n="specActDesc">Sleep, Analyse, Decoy, Remove, Restore (restore_user0 masqu&eacute;)</span>
+            </div>
+            <div class="spec-cell">
+              <span class="micro-label" data-i18n="specPenLbl">P&eacute;nalit&eacute;s de compromission</span>
+              <strong>-0.1 / -1.0 / -10.0</strong>
+              <span class="spec-note" data-i18n="specPenDesc">User (-0.1), Enterprise (-1.0), OpServ impact&eacute; (-10.0 par pas)</span>
+            </div>
+            <div class="spec-cell">
+              <span class="micro-label" data-i18n="specEnvLbl">Protocole exp&eacute;rimental</span>
+              <strong>100 pas / &eacute;pisode</strong>
+              <span class="spec-note" data-i18n="specEnvDesc">5 graines PPO (100k pas chacune), IC bootstrap 95% &amp; IQM</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+
   </main>
 
-  <!-- SLIDE-OVER EXPERT PARAMETERS DRAWER -->
+  <footer class="app-footer">
+    <span>CyberShield RL &mdash; MiniCAGE / CybORG++ Benchmark</span>
+    <span data-i18n="footerDisclaimer">Environnement de simulation exp&eacute;rimental uniquement</span>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR SCIENTIFIC FIGURES -->
+  <div id="figureModal" class="figure-modal hidden" role="dialog" aria-modal="true" aria-labelledby="figureModalTitle">
+    <div id="figureModalBackdrop" class="figure-modal-backdrop"></div>
+    <div class="figure-modal-dialog surface">
+      <div class="figure-modal-head">
+        <div>
+          <h3 id="figureModalTitle"></h3>
+          <p id="figureModalCaption" class="block-sub"></p>
+        </div>
+        <button id="closeFigureModalBtn" class="btn btn-outline btn-sm" type="button">X</button>
+      </div>
+      <div class="figure-modal-body">
+        <img id="figureModalImg" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER EXPERT DRAWER -->
   <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
-  <aside id="expertDrawer" class="expert-drawer hidden" aria-label="Paramètres experts">
+  <aside id="expertDrawer" class="expert-drawer hidden" aria-label="Param&egrave;tres experts">
     <div class="drawer-header">
       <div>
-        <h2 data-i18n="drawerTitle">Réglages experts (Ingénieur)</h2>
-        <p class="block-sub" data-i18n="drawerSub">Contrôle complet des modèles, hyperparamètres et graines.</p>
+        <h2 data-i18n="drawerTitle">R&eacute;glages experts (Ing&eacute;nieur)</h2>
+        <p class="block-sub" data-i18n="drawerSub">Contr&ocirc;le complet des mod&egrave;les, hyperparam&egrave;tres et graines.</p>
       </div>
       <button id="closeDrawerBtn" class="btn btn-outline btn-sm" type="button">X</button>
     </div>
 
     <form id="configForm" class="drawer-form">
       <div class="form-group">
-        <label for="blueAgentSelect" data-i18n="lblBlueAgent">Défenseur (Blue Agent)</label>
+        <label for="blueAgentSelect" data-i18n="lblBlueAgent">D&eacute;fenseur (Blue Agent)</label>
         <select id="blueAgentSelect" name="blue_agent"></select>
       </div>
 
@@ -352,7 +474,7 @@
       </div>
 
       <div class="form-group">
-        <label for="restoreCostInput" data-i18n="lblRestoreCost">Coût de restauration (restore_cost)</label>
+        <label for="restoreCostInput" data-i18n="lblRestoreCost">Co&ucirc;t de restauration (restore_cost)</label>
         <div class="chip-row" id="costPresets"></div>
         <input id="restoreCostInput" name="restore_cost" type="number" min="0" max="20" step="0.25" value="1.0">
       </div>
@@ -370,7 +492,7 @@
           <label for="seedInput" data-i18n="lblSeed">Seed</label>
           <div class="seed-row">
             <input id="seedInput" name="seed" type="number" min="0" max="999999" value="42">
-            <button id="randomSeedBtn" class="btn btn-outline btn-sm" type="button" data-i18n="btnRandomSeed">Aléa</button>
+            <button id="randomSeedBtn" class="btn btn-outline btn-sm" type="button" data-i18n="btnRandomSeed">Al&eacute;a</button>
           </div>
         </div>
       </div>
@@ -382,7 +504,7 @@
         </label>
         <label class="inline-check">
           <input id="deterministicCheck" type="checkbox" checked>
-          <span data-i18n="lblDeterministic">Politique PPO déterministe</span>
+          <span data-i18n="lblDeterministic">Politique PPO d&eacute;terministe</span>
         </label>
       </div>
 

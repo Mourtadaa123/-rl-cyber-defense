@@ -89,9 +89,13 @@
       kpiCompTitle: "MACHINES COMPROMISES",
       kpiRestoreTitle: "RESTAURATIONS & LEURRES",
       kpiScoreTitle: "IMPACT OPÉRATIONNEL CUMULÉ",
+      subNetwork: "Topologie & Contrôle",
+      subCharts: "Graphiques & Stratégie",
+      subFeed: "Journal des incidents",
       topoTitle: "Architecture réseau d'entreprise (3 zones / 13 hôtes)",
-      topoSub:
-        "Cliquez sur une machine pour comparer l'état réel de sécurité et ce que détecte l'agent Blue.",
+      topoSub: "Cliquez sur une machine pour inspecter son état réel et la télémétrie Blue.",
+      miniFeedTitle: "Activité récente en direct",
+      btnOpenFullFeed: "Journal complet",
       stClean: "Protégé",
       stScanned: "Repéré / Scanné",
       stCompromised: "Accès Utilisateur",
@@ -104,11 +108,17 @@
       chartScoreSub: "Plus la courbe reste haute (proche de 0), plus les pertes sont limitées.",
       lblShowRef: "Courbe Sans IA",
       chartSecTitle: "Machines compromises au fil du temps",
-      chartSecSub: "Les bandes rouges signalent une interruption du serveur critique OpServ.",
+      chartSecSub: "Les zones rouges signalent une interruption du serveur critique OpServ.",
+      legActiveDef: "Défense active",
+      legActiveComp: "Hôtes compromis",
+      legNoAiRef: "Sans IA (Sleep)",
+      legOpImpact: "OpServ impacté",
       strategyTitle: "Stratégie décisionnelle du défenseur sur l'épisode",
-      strategySub:
-        "Montre l'arbitrage concret entre restaurations coûteuses, leurres préventifs et surveillance.",
+      strategySub: "Arbitrage concret entre restaurations coûteuses, leurres préventifs et surveillance.",
       feedTitle: "Journal des incidents en temps réel",
+      fltAll: "Tous",
+      fltCritical: "Alertes OpServ",
+      fltActions: "Restores & Leurres",
       resHeading: "Preuves expérimentales et retour sur investissement (Multi-Seeds)",
       resSubheading:
         "Synthèse évaluée sur 5 graines PPO (500 épisodes par condition) et 100 épisodes par baseline de référence.",
@@ -116,7 +126,7 @@
       tablesSubheading: "Vue dirigeant épurée issue directement des journaux d'évaluation CSV.",
       lblRawStats: "Colonnes statistiques complètes (IQM, IC 95%)",
       figuresHeading: "Courbes et analyses scientifiques",
-      figuresSubheading: "Figures générées automatiquement à partir des données brutes du benchmark.",
+      figuresSubheading: "Cliquez sur une figure pour l'agrandir en plein écran pendant la présentation.",
       refZoneTitle: "Réseau d'entreprise cloisonné en 3 zones",
       refZoneBody:
         "L'infrastructure modélise 13 machines réparties en 3 niveaux de sensibilité : la zone Bureautique (user0 à user4), la zone Enterprise hébergeant les serveurs applicatifs (def, ent0 à ent2), et la zone de Production Critique contenant le serveur OpServ. L'attaquant démarre toujours avec un accès compromis sur user0 et cherche à pivoter jusqu'à OpServ.",
@@ -126,6 +136,17 @@
       refObsTitle: "Observabilité partielle et Généralisation",
       refObsBody:
         "Contrairement à un système omniscient, le défenseur Blue ne perçoit qu'un vecteur partiel de 78 signaux bruités (alertes de scan et processus suspects). Il doit combiner Analyse, leurres et restauration ciblée, puis démontrer sa robustesse face à des attaquants jamais rencontrés comme Meander ou un attaquant adaptatif entraîné par RL.",
+      specHeading: "Spécifications techniques du benchmark MiniCAGE (CAGE-2)",
+      specSubheading: "Paramètres exacts du MDP implémentés dans le simulateur.",
+      specObsLbl: "Espace d'observation Blue",
+      specObsDesc: "Activité, alertes de sécurité, mémoire de scan et leurres restants",
+      specActLbl: "Espace d'action Blue",
+      specActDesc: "Sleep, Analyse, Decoy, Remove, Restore (restore_user0 masqué)",
+      specPenLbl: "Pénalités de compromission",
+      specPenDesc: "User (-0.1), Enterprise (-1.0), OpServ impacté (-10.0 par pas)",
+      specEnvLbl: "Protocole expérimental",
+      specEnvDesc: "5 graines PPO (100k pas chacune), IC bootstrap 95% & IQM",
+      footerDisclaimer: "Environnement de simulation expérimental uniquement",
       drawerTitle: "Réglages experts (Ingénieur)",
       drawerSub: "Contrôle complet des modèles, hyperparamètres et graines.",
       lblBlueAgent: "Défenseur (Blue Agent)",
@@ -160,9 +181,13 @@
       kpiCompTitle: "COMPROMISED HOSTS",
       kpiRestoreTitle: "RESTORES & DECOYS",
       kpiScoreTitle: "CUMULATIVE OPERATIONAL IMPACT",
+      subNetwork: "Topology & Control",
+      subCharts: "Charts & Strategy",
+      subFeed: "Incident Feed",
       topoTitle: "Enterprise Network Architecture (3 zones / 13 hosts)",
-      topoSub:
-        "Click any machine to compare ground-truth security state with partial Blue telemetry.",
+      topoSub: "Click any machine to inspect ground truth and partial Blue telemetry.",
+      miniFeedTitle: "Live Recent Activity",
+      btnOpenFullFeed: "Full log",
       stClean: "Protected",
       stScanned: "Scanned / Known",
       stCompromised: "User Access",
@@ -176,9 +201,16 @@
       lblShowRef: "No-AI Baseline",
       chartSecTitle: "Compromised Hosts Over Time",
       chartSecSub: "Red shaded intervals indicate OpServer service disruption.",
+      legActiveDef: "Active defense",
+      legActiveComp: "Compromised hosts",
+      legNoAiRef: "No AI (Sleep)",
+      legOpImpact: "OpServ impacted",
       strategyTitle: "Defender Decision Strategy Mix",
-      strategySub: "Shows the real-time trade-off between expensive restores and preventive decoys.",
+      strategySub: "Real-time trade-off between expensive restores, decoys, and analysis.",
       feedTitle: "Real-Time Incident Feed",
+      fltAll: "All",
+      fltCritical: "OpServ Alerts",
+      fltActions: "Restores & Decoys",
       resHeading: "Experimental Evidence & ROI (Multi-Seed)",
       resSubheading:
         "Evaluated across 5 PPO seeds (500 episodes per condition) and 100 episodes per baseline.",
@@ -186,7 +218,7 @@
       tablesSubheading: "Curated leadership view built directly from exported CSV evaluation logs.",
       lblRawStats: "Show full statistical columns (IQM, 95% CI)",
       figuresHeading: "Scientific Figures & Diagnostics",
-      figuresSubheading: "Publication figures generated from raw multi-seed evaluation data.",
+      figuresSubheading: "Click any figure to expand full screen during presentation.",
       refZoneTitle: "Segmented 3-Zone Enterprise Network",
       refZoneBody:
         "The environment models 13 hosts across User workstations (user0..4), Enterprise application servers (def, ent0..2), and the Critical Operational zone (OpServ). The attacker always starts with a foothold on user0 and tries to pivot laterally toward OpServ.",
@@ -196,6 +228,17 @@
       refObsTitle: "Partial Observability & Generalization",
       refObsBody:
         "Blue sees only a noisy 78-dimensional partial observation vector rather than full attacker state. Agents are stress-tested both in-distribution (B-Line) and zero-shot against unseen Meander and adaptive PPO attackers.",
+      specHeading: "MiniCAGE Benchmark Specifications (CAGE-2)",
+      specSubheading: "Exact MDP parameters enforced inside the simulator.",
+      specObsLbl: "Blue Observation Space",
+      specObsDesc: "Host activity, safety indicators, scan memory, and free decoys",
+      specActLbl: "Blue Action Space",
+      specActDesc: "Sleep, Analyse, Decoy, Remove, Restore (restore_user0 masked)",
+      specPenLbl: "Compromise Penalties",
+      specPenDesc: "User (-0.1), Enterprise (-1.0), OpServ impacted (-10.0 per step)",
+      specEnvLbl: "Experimental Protocol",
+      specEnvDesc: "5 PPO seeds (100k steps each), bootstrap 95% CI & IQM",
+      footerDisclaimer: "Experimental simulation environment only",
       drawerTitle: "Expert Controls (Engineer)",
       drawerSub: "Full access to checkpoints, hyperparameters, and seeds.",
       lblBlueAgent: "Defender (Blue Agent)",
@@ -221,12 +264,29 @@
     activePresetId: "balanced_ppo",
     activeTableId: null,
     selectedHost: "opserv",
+    feedFilter: "all",
     showReference: true,
     showRawStats: false,
     playing: false,
     busy: false,
     timerId: null,
   };
+
+  function safeReadStorage(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function safeWriteStorage(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (_) {
+      // Storage may be unavailable in strict private contexts.
+    }
+  }
 
   function t(key) {
     return (I18N[state.lang] && I18N[state.lang][key]) || key;
@@ -276,6 +336,21 @@
       },
     };
     return (map[state.lang] && map[state.lang][status]) || status;
+  }
+
+  function criticalityBadge(level) {
+    const labels = {
+      fr: { critical: "CRITIQUE", high: "ÉLEVÉE", medium: "MOYENNE", low: "STANDARD" },
+      en: { critical: "CRITICAL", high: "HIGH", medium: "MEDIUM", low: "STANDARD" },
+    };
+    const cls =
+      level === "critical"
+        ? "mini-pill-danger"
+        : level === "high"
+        ? "mini-pill-ok"
+        : "mini-pill-muted";
+    const text = (labels[state.lang] && labels[state.lang][level]) || String(level || "").toUpperCase();
+    return { cls, text };
   }
 
   function translateRedEvent(ev, hosts) {
@@ -401,10 +476,11 @@
   }
 
   function applyTheme(theme) {
-    state.theme = theme;
-    document.body.setAttribute("data-theme", theme);
+    state.theme = theme === "light" ? "light" : "dark";
+    document.body.setAttribute("data-theme", state.theme);
+    safeWriteStorage("cybershield_theme", state.theme);
     const btn = document.getElementById("themeToggle");
-    btn.textContent = theme === "dark" ? t("btnThemeLight") : t("btnThemeDark");
+    btn.textContent = state.theme === "dark" ? t("btnThemeLight") : t("btnThemeDark");
     if (state.snapshot) {
       renderSnapshot(state.snapshot);
     }
@@ -412,6 +488,7 @@
 
   function applyTranslations() {
     document.documentElement.lang = state.lang;
+    safeWriteStorage("cybershield_lang", state.lang);
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (key && I18N[state.lang][key]) {
@@ -423,6 +500,7 @@
       state.theme === "dark" ? t("btnThemeLight") : t("btnThemeDark");
     if (state.options) {
       renderPresets();
+      updateCheckpointHint();
     }
     if (state.snapshot) {
       renderSnapshot(state.snapshot);
@@ -430,6 +508,32 @@
     if (state.results) {
       renderBenchmarkResults();
     }
+  }
+
+  async function switchMainTab(target) {
+    document.querySelectorAll(".nav-pill").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === target);
+    });
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      panel.classList.toggle("active", panel.id === `tab-${target}`);
+    });
+    if (target === "results" && !state.results) {
+      try {
+        state.results = await apiGet("/api/results");
+        renderBenchmarkResults();
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+  }
+
+  function switchSubTab(target) {
+    document.querySelectorAll(".sub-pill").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-subtab") === target);
+    });
+    document.querySelectorAll(".sub-panel").forEach((panel) => {
+      panel.classList.toggle("active", panel.id === `subtab-${target}`);
+    });
   }
 
   function openDrawer() {
@@ -440,6 +544,19 @@
   function closeDrawer() {
     document.getElementById("drawerBackdrop").classList.add("hidden");
     document.getElementById("expertDrawer").classList.add("hidden");
+  }
+
+  function openFigureModal(fig) {
+    document.getElementById("figureModalTitle").textContent = fig.title;
+    document.getElementById("figureModalCaption").textContent = fig.caption;
+    const img = document.getElementById("figureModalImg");
+    img.src = fig.url;
+    img.alt = fig.title;
+    document.getElementById("figureModal").classList.remove("hidden");
+  }
+
+  function closeFigureModal() {
+    document.getElementById("figureModal").classList.add("hidden");
   }
 
   function detectMatchingPreset(cfg) {
@@ -465,31 +582,27 @@
     const row = document.getElementById("presetCardsRow");
     const descEl = document.getElementById("activePresetDesc");
 
-    let activePreset = opts.executive_presets.find((p) => p.id === state.activePresetId);
+    const activePreset = opts.executive_presets.find((p) => p.id === state.activePresetId);
     if (activePreset) {
       descEl.textContent = state.lang === "fr" ? activePreset.summary_fr : activePreset.summary_en;
     } else {
       descEl.textContent =
         state.lang === "fr"
-          ? "Configuration personnalisée via les réglages experts."
-          : "Custom configuration selected via expert settings.";
+          ? "Configuration personnalisée active via les réglages experts."
+          : "Custom configuration active via expert settings.";
     }
 
     row.innerHTML = opts.executive_presets
       .map((preset) => {
         const title = state.lang === "fr" ? preset.title_fr : preset.title_en;
         const tag = state.lang === "fr" ? preset.tag_fr : preset.tag_en;
-        const summary = state.lang === "fr" ? preset.summary_fr : preset.summary_en;
         const isActive = state.activePresetId === preset.id;
         return `
           <button type="button" class="preset-card${isActive ? " active" : ""}" data-preset-id="${escapeHtml(
             preset.id
           )}">
-            <div class="preset-card-top">
-              <span class="preset-card-title">${escapeHtml(title)}</span>
-              <span class="preset-card-tag">${escapeHtml(tag)}</span>
-            </div>
-            <div class="preset-card-sub">${escapeHtml(summary)}</div>
+            <span class="preset-card-title">${escapeHtml(title)}</span>
+            <span class="preset-card-tag">${escapeHtml(tag)}</span>
           </button>
         `;
       })
@@ -655,9 +768,12 @@
 
     document.getElementById("verdictMeta").textContent =
       state.lang === "fr"
+        ? `Session : ${cfg.blue_agent.toUpperCase()} vs ${cfg.red_agent}`
+        : `Session: ${cfg.blue_agent.toUpperCase()} vs ${cfg.red_agent}`;
+    document.getElementById("stepCounterText").textContent =
+      state.lang === "fr"
         ? `Pas ${snap.step} / ${snap.episode_length}`
         : `Step ${snap.step} / ${snap.episode_length}`;
-    document.getElementById("stepCounterText").textContent = `${snap.step} / ${snap.episode_length}`;
     const pct = snap.episode_length > 0 ? (100 * snap.step) / snap.episode_length : 0;
     document.getElementById("stepProgressBar").style.width = `${Math.min(100, pct)}%`;
 
@@ -671,26 +787,26 @@
       verdictBadge.textContent = state.lang === "fr" ? "RUPTURE DE SERVICE" : "SERVICE DISRUPTED";
       headline.textContent =
         state.lang === "fr"
-          ? `Alerte : le serveur critique OpServ est impacté (dispo ${k.availability_pct.toFixed(1)}%)`
-          : `Alert: Critical server OpServ impacted (uptime ${k.availability_pct.toFixed(1)}%)`;
+          ? "Alerte : interruption de service sur le serveur de production OpServ"
+          : "Alert: production service disruption detected on OpServ";
     } else if (snap.step === 0) {
       posturePill.classList.add("posture-ready");
       posturePill.textContent = state.lang === "fr" ? "PRÊT" : "READY";
       verdictBadge.classList.add("badge-healthy");
-      verdictBadge.textContent = state.lang === "fr" ? "NOMINAL" : "STANDBY";
+      verdictBadge.textContent = state.lang === "fr" ? "EN ATTENTE" : "STANDBY";
       headline.textContent =
         state.lang === "fr"
-          ? "Infrastructure prête — Production OpServ protégée à 100%"
-          : "Infrastructure Ready — Critical OpServ Protected at 100%";
+          ? "Infrastructure prête — Production OpServ sous surveillance"
+          : "Infrastructure Ready — Critical OpServ Under Protection";
     } else if (k.compromised_hosts >= 3) {
       posturePill.classList.add("posture-warn");
       posturePill.textContent = state.lang === "fr" ? "MENACE CONTENUE" : "UNDER PRESSURE";
       verdictBadge.classList.add("badge-warn");
-      verdictBadge.textContent = state.lang === "fr" ? "PROPAGATION PARTIELLE" : "LATERAL ACTIVITY";
+      verdictBadge.textContent = state.lang === "fr" ? "PROPAGATION LATÉRALE" : "LATERAL ACTIVITY";
       headline.textContent =
         state.lang === "fr"
-          ? `Production OpServ maintenue (${k.availability_pct.toFixed(1)}%), ${k.compromised_hosts} machines sous surveillance`
-          : `Production OpServ up (${k.availability_pct.toFixed(1)}%), ${k.compromised_hosts} hosts impacted laterally`;
+          ? `Activité latérale sur ${k.compromised_hosts} machines — OpServ maintenu en ligne`
+          : `Lateral activity across ${k.compromised_hosts} hosts — OpServ kept online`;
     } else {
       posturePill.classList.add("posture-safe");
       posturePill.textContent =
@@ -698,9 +814,13 @@
       verdictBadge.classList.add("badge-healthy");
       verdictBadge.textContent = state.lang === "fr" ? "CONTRÔLE MAÎTRISÉ" : "CONTAINED";
       headline.textContent =
-        state.lang === "fr"
-          ? `Serveur Critique OpServ opérationnel (${k.availability_pct.toFixed(1)}% disponibilité)`
-          : `Critical Operations Server Online (${k.availability_pct.toFixed(1)}% uptime)`;
+        k.compromised_hosts === 0
+          ? state.lang === "fr"
+            ? "Production critique préservée — aucune compromission active"
+            : "Critical production preserved — zero active compromises"
+          : state.lang === "fr"
+          ? "Production critique maintenue — attaque contenue en périphérie"
+          : "Critical production maintained — intrusion contained at perimeter";
     }
 
     const ev = snap.latest_event;
@@ -708,18 +828,18 @@
       narrative.textContent =
         cfg.blue_agent === "manual"
           ? state.lang === "fr"
-            ? "Mode Contrôle Humain : cliquez sur une machine du réseau ci-dessous pour exécuter votre première action défensive."
-            : "Manual Control Mode: select any host below to trigger your first defensive action."
+            ? "Mode Contrôle Humain : sélectionnez une machine sur la carte puis déclenchez votre première action à droite."
+            : "Manual Control Mode: select any host on the map and trigger your first action on the right."
           : state.lang === "fr"
-          ? "Cliquez sur Démarrer ou Pas +1 pour lancer l'attaque et observer la riposte autonome en direct."
-          : "Click Start or Step +1 to launch the scenario and inspect autonomous defense live.";
+          ? "Cliquez sur Démarrer ou Pas +1 pour lancer la cyberattaque et observer la riposte autonome en direct."
+          : "Click Start or Step +1 to launch the scenario and observe autonomous defense live.";
     } else {
       const redSentence = translateRedEvent(ev, snap.hosts);
       const blueSentence = translateBlueEvent(ev, snap.hosts);
       narrative.textContent =
         state.lang === "fr"
-          ? `Pas ${ev.step} — Attaquant : ${redSentence}. Défenseur : ${blueSentence}.`
-          : `Step ${ev.step} — Attacker: ${redSentence}. Defender: ${blueSentence}.`;
+          ? `Dernier tour : Attaquant = ${redSentence}. Défenseur = ${blueSentence}.`
+          : `Latest turn: Attacker = ${redSentence}. Defender = ${blueSentence}.`;
     }
 
     const isManual = cfg.blue_agent === "manual";
@@ -897,7 +1017,6 @@
       );
     });
 
-    // Intra-subnet dashed links
     INTRA_LINKS.forEach(([a, b]) => {
       const p1 = HOST_COORDS[a];
       const p2 = HOST_COORDS[b];
@@ -906,7 +1025,6 @@
       );
     });
 
-    // Curved inter-subnet links
     snap.links.forEach((lnk) => {
       const p1 = HOST_COORDS[lnk.source];
       const p2 = HOST_COORDS[lnk.target];
@@ -923,7 +1041,6 @@
       );
     });
 
-    // Host cards
     snap.hosts.forEach((h) => {
       const pos = HOST_COORDS[h.name];
       if (!pos) return;
@@ -1005,6 +1122,7 @@
     const hostActions = snap.manual_actions.filter(
       (a) => a.target === host.name || a.category === "sleep"
     );
+    const crit = criticalityBadge(host.criticality);
 
     const knownText =
       host.known_or_scanned > 0
@@ -1019,12 +1137,18 @@
         ? "Inconnu (-1)"
         : "Unknown (-1)";
 
+    const yesStr = state.lang === "fr" ? "Oui" : "Yes";
+    const noStr = state.lang === "fr" ? "Non" : "No";
+    const accessSummary = `${host.user_access ? yesStr : noStr} / ${host.priv_access ? yesStr : noStr} / ${
+      host.impacted ? yesStr : noStr
+    }`;
+
     const actionButtonsHtml = hostActions
       .map(
         (act) => `
           <button
             type="button"
-            class="btn ${isManual ? "btn-primary" : "btn-secondary"} btn-sm manual-act-btn"
+            class="btn ${isManual ? "btn-primary" : "btn-secondary"} btn-xs manual-act-btn"
             data-action-id="${act.id}"
             ${!act.enabled || snap.terminated ? "disabled" : ""}
           >${escapeHtml(act.label)}</button>
@@ -1033,47 +1157,54 @@
       .join("");
 
     strip.innerHTML = `
-      <div class="host-detail-col">
-        <div class="micro-label">${escapeHtml(
-          state.lang === "fr" ? "MACHINE SÉLECTIONNÉE (VÉRITÉ)" : "SELECTED HOST (GROUND TRUTH)"
-        )}</div>
-        <div class="host-detail-title">${escapeHtml(hostRole(host))} (<code>${escapeHtml(
+      <div class="inspector-header-row">
+        <div>
+          <div class="micro-label">${escapeHtml(
+            state.lang === "fr" ? "INSPECTEUR MACHINE SÉLECTIONNÉE" : "SELECTED HOST INSPECTOR"
+          )}</div>
+          <div class="host-detail-title">${escapeHtml(hostRole(host))} <code>${escapeHtml(
       host.name
-    )}</code>)</div>
+    )}</code></div>
+        </div>
+        <span class="mini-pill ${crit.cls}">${escapeHtml(crit.text)}</span>
+      </div>
+
+      <div class="inspector-section">
+        <div class="micro-label">${escapeHtml(
+          state.lang === "fr" ? "VÉRITÉ TERRAIN (SIMULATEUR)" : "GROUND TRUTH (SIMULATOR)"
+        )}</div>
         <div class="host-detail-kv">
           <span>${state.lang === "fr" ? "Statut sécurité" : "Security Status"}</span>
           <strong>${escapeHtml(statusText(host.status))}</strong>
           <span>${state.lang === "fr" ? "Reconnaissance Red" : "Red Recon"}</span>
           <strong>${escapeHtml(knownText)}</strong>
           <span>${state.lang === "fr" ? "Accès (User / Root / Impact)" : "Access (User / Root / Impact)"}</span>
-          <strong>${host.user_access ? 1 : 0} / ${host.priv_access ? 1 : 0} / ${
-      host.impacted ? 1 : 0
-    }</strong>
+          <strong>${escapeHtml(accessSummary)}</strong>
         </div>
       </div>
 
-      <div class="host-detail-col">
+      <div class="inspector-section">
         <div class="micro-label">${escapeHtml(
           state.lang === "fr" ? "TÉLÉMÉTRIE PERÇUE PAR L'IA" : "BLUE PARTIAL TELEMETRY"
         )}</div>
         <div class="host-detail-kv">
           <span>${state.lang === "fr" ? "Activité détectée" : "Activity Alert"}</span>
           <strong>[${host.blue_obs.activity.join(", ")}]</strong>
-          <span>${state.lang === "fr" ? "Indicateur compromis" : "Safety Signal"}</span>
+          <span>${state.lang === "fr" ? "Signal compromis" : "Safety Signal"}</span>
           <strong>[${host.blue_obs.safety.join(", ")}]</strong>
           <span>${state.lang === "fr" ? "Leurres (Actifs / Dispo)" : "Decoys (Active / Free)"}</span>
           <strong>${host.active_decoys} / ${host.remaining_decoys}</strong>
         </div>
       </div>
 
-      <div class="host-detail-col">
+      <div class="inspector-section">
         <div class="micro-label">${escapeHtml(
           isManual
             ? state.lang === "fr"
               ? "CONTRÔLE MANUEL : CHOISIR UNE ACTION"
               : "MANUAL CONTROL: PICK ACTION"
             : state.lang === "fr"
-            ? "INTERVENTION DIRECTE (FORCER 1 PAS)"
+            ? "INTERVENTION DIRECTE (PAS +1)"
             : "DIRECT OVERRIDE (STEP +1)"
         )}</div>
         <div class="manual-btn-grid">${actionButtonsHtml}</div>
@@ -1086,6 +1217,75 @@
         await executeManualStep(actionId);
       });
     });
+  }
+
+  function renderMiniFeed(snap) {
+    const wrap = document.getElementById("liveMiniFeed");
+    const badge = document.getElementById("feedTabBadge");
+    const events = snap.events || [];
+    badge.textContent = String(snap.step);
+
+    if (events.length === 0) {
+      wrap.innerHTML = `<div class="incident-empty" style="padding:18px 10px; font-size:12px;">${escapeHtml(
+        state.lang === "fr"
+          ? "En attente du premier pas de simulation."
+          : "Waiting for first simulation step."
+      )}</div>`;
+      return;
+    }
+
+    wrap.innerHTML = events
+      .slice(0, 4)
+      .map((ev) => {
+        const opText = ev.opserver_impacted
+          ? state.lang === "fr"
+            ? "OpServ IMPACTÉ"
+            : "OpServ DOWN"
+          : "OpServ OK";
+        return `
+          <div class="mini-feed-row${ev.opserver_impacted ? " is-critical" : ""}">
+            <div class="mini-feed-top">
+              <span class="incident-step-pill">#${ev.step}</span>
+              <span class="incident-meta">Reward ${ev.step_reward.toFixed(2)} | ${opText}</span>
+            </div>
+            <div class="mini-feed-actions">
+              <span class="incident-actor-red">Red: ${escapeHtml(ev.red_action)}</span>
+              <span class="incident-actor-blue">Blue: ${escapeHtml(ev.blue_action)}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function computeNiceTicks(rawMin, rawMax, fixedMin, fixedMax) {
+    if (fixedMin !== null && fixedMax !== null) {
+      const count = 4;
+      const ticks = [];
+      for (let i = 0; i <= count; i += 1) {
+        ticks.push(fixedMin + (i * (fixedMax - fixedMin)) / count);
+      }
+      return { minY: fixedMin, maxY: fixedMax, ticks };
+    }
+
+    const span = Math.max(1, rawMax - rawMin);
+    const roughStep = span / 4;
+    const pow10 = Math.pow(10, Math.floor(Math.log10(roughStep)));
+    const bases = [1, 2, 2.5, 5, 10];
+    let step = 10 * pow10;
+    for (const b of bases) {
+      if (b * pow10 >= roughStep) {
+        step = b * pow10;
+        break;
+      }
+    }
+    const minY = fixedMin !== null ? fixedMin : Math.floor(rawMin / step) * step;
+    const maxY = fixedMax !== null ? fixedMax : Math.ceil(rawMax / step) * step;
+    const ticks = [];
+    for (let v = minY; v <= maxY + step * 0.001; v += step) {
+      ticks.push(Math.round(v * 1000) / 1000);
+    }
+    return { minY, maxY, ticks };
   }
 
   function renderAreaChart({
@@ -1104,8 +1304,8 @@
     const svg = document.getElementById(svgId);
     const tooltip = document.getElementById(tooltipId);
     const w = 480;
-    const h = 220;
-    const pad = { l: 48, r: 16, t: 18, b: 30 };
+    const h = 230;
+    const pad = { l: 50, r: 16, t: 16, b: 30 };
     const iw = w - pad.l - pad.r;
     const ih = h - pad.t - pad.b;
 
@@ -1118,27 +1318,26 @@
       state.showReference && refHistory ? refHistory.slice(0, history.length) : [];
     const refVals = refSlice.map((d) => Number(d[valueKey]));
 
-    let minY = yFixedMin !== null ? yFixedMin : Math.min(0, ...mainVals, ...refVals);
-    let maxY = yFixedMax !== null ? yFixedMax : Math.max(0, ...mainVals, ...refVals);
-    if (Math.abs(maxY - minY) < 1e-6) {
-      minY -= 10;
-      maxY += 1;
+    let rawMin = yFixedMin !== null ? yFixedMin : Math.min(0, ...mainVals, ...refVals);
+    let rawMax = yFixedMax !== null ? yFixedMax : Math.max(0, ...mainVals, ...refVals);
+    if (Math.abs(rawMax - rawMin) < 1e-6) {
+      rawMin -= 10;
     }
 
+    const { minY, maxY, ticks } = computeNiceTicks(rawMin, rawMax, yFixedMin, yFixedMax);
     const sx = (stepVal) => pad.l + (stepVal / maxStep) * iw;
-    const sy = (val) => pad.t + ((maxY - val) / (maxY - minY)) * ih;
+    const sy = (val) => pad.t + ((maxY - val) / Math.max(1e-6, maxY - minY)) * ih;
 
-    const gridLines = [0, 0.25, 0.5, 0.75, 1]
-      .map((frac) => {
-        const gy = pad.t + frac * ih;
-        const val = maxY - frac * (maxY - minY);
+    const gridLines = ticks
+      .map((val) => {
+        const gy = sy(val);
         return `
           <line x1="${pad.l}" y1="${gy.toFixed(1)}" x2="${w - pad.r}" y2="${gy.toFixed(
           1
         )}" stroke="${gridColor}" stroke-dasharray="3 3"/>
           <text x="${pad.l - 7}" y="${(gy + 3.5).toFixed(
           1
-        )}" text-anchor="end" font-size="10" fill="${labelColor}">${val.toFixed(0)}</text>
+        )}" text-anchor="end" font-size="10" fill="${labelColor}">${Number(val).toFixed(0)}</text>
         `;
       })
       .join("");
@@ -1176,7 +1375,7 @@
     svg.innerHTML = `
       <defs>
         <linearGradient id="${fillId}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${color}" stop-opacity="0.34"/>
+          <stop offset="0%" stop-color="${color}" stop-opacity="0.32"/>
           <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
         </linearGradient>
       </defs>
@@ -1185,10 +1384,11 @@
       ${refLineMarkup}
       <polygon points="${areaPts}" fill="url(#${fillId})"/>
       <polyline fill="none" stroke="${color}" stroke-width="2.3" points="${polylinePts}"/>
-      <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="3.8" fill="${color}"/>
+      <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="3.6" fill="${color}"/>
       <line id="${svgId}-cross" x1="0" y1="${pad.t}" x2="0" y2="${
       pad.t + ih
     }" stroke="${labelColor}" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle id="${svgId}-hover-dot" cx="0" cy="0" r="4.5" fill="${color}" stroke="#ffffff" stroke-width="1.5" visibility="hidden"/>
       <text x="${pad.l}" y="${h - 8}" font-size="10" fill="${labelColor}">t = 0</text>
       <text x="${w - pad.r}" y="${h - 8}" text-anchor="end" font-size="10" fill="${labelColor}">t = ${maxStep}</text>
       <rect x="${pad.l}" y="${pad.t}" width="${iw}" height="${ih}" fill="transparent" class="chart-hitbox"/>
@@ -1196,6 +1396,7 @@
 
     const hitbox = svg.querySelector(".chart-hitbox");
     const cross = svg.querySelector(`#${svgId}-cross`);
+    const hoverDot = svg.querySelector(`#${svgId}-hover-dot`);
     hitbox.addEventListener("mousemove", (evt) => {
       const rect = svg.getBoundingClientRect();
       const relX = ((evt.clientX - rect.left) / rect.width) * w;
@@ -1204,9 +1405,13 @@
       const pt = history[idx];
       const refPt = refSlice[idx];
       const cx = sx(pt.step);
+      const cy = sy(Number(pt[valueKey]));
       cross.setAttribute("x1", cx.toFixed(1));
       cross.setAttribute("x2", cx.toFixed(1));
       cross.setAttribute("visibility", "visible");
+      hoverDot.setAttribute("cx", cx.toFixed(1));
+      hoverDot.setAttribute("cy", cy.toFixed(1));
+      hoverDot.setAttribute("visibility", "visible");
 
       const refHtml = refPt
         ? `<div>${state.lang === "fr" ? "Sans IA" : "No-AI"} : <strong>${valueFormatter(
@@ -1227,6 +1432,7 @@
 
     hitbox.addEventListener("mouseleave", () => {
       cross.setAttribute("visibility", "hidden");
+      hoverDot.setAttribute("visibility", "hidden");
       tooltip.classList.add("hidden");
     });
   }
@@ -1260,36 +1466,52 @@
   function renderIncidentFeed(snap) {
     const list = document.getElementById("incidentFeedList");
     const countMeta = document.getElementById("feedCountMeta");
+    const allEvents = snap.events || [];
+
+    const filtered = allEvents.filter((ev) => {
+      if (state.feedFilter === "critical") return Boolean(ev.opserver_impacted);
+      if (state.feedFilter === "actions") {
+        return ev.blue_category === "restore" || ev.blue_category === "decoy";
+      }
+      return true;
+    });
+
     countMeta.textContent =
       state.lang === "fr"
-        ? `${snap.step} / ${snap.episode_length} événements enregistrés`
-        : `${snap.step} / ${snap.episode_length} events recorded`;
+        ? `${filtered.length} événement(s) affiché(s) sur ${snap.step} pas simulés`
+        : `${filtered.length} event(s) shown across ${snap.step} simulated steps`;
 
-    if (!snap.events || snap.events.length === 0) {
+    if (filtered.length === 0) {
       list.innerHTML = `<div class="incident-empty">${escapeHtml(
-        state.lang === "fr"
-          ? "Aucun événement pour l'instant. Lancez la simulation pour suivre l'attaque et la riposte en direct."
-          : "No events yet. Start the simulation to track attacks and defense live."
+        allEvents.length === 0
+          ? state.lang === "fr"
+            ? "Aucun événement pour l'instant. Lancez la simulation pour suivre l'attaque et la riposte en direct."
+            : "No events yet. Start the simulation to track attacks and defense live."
+          : state.lang === "fr"
+          ? "Aucun événement ne correspond au filtre sélectionné."
+          : "No events match the selected filter."
       )}</div>`;
       return;
     }
 
-    list.innerHTML = snap.events
+    list.innerHTML = filtered
       .map((ev) => {
         const redText = translateRedEvent(ev, snap.hosts);
         const blueText = translateBlueEvent(ev, snap.hosts);
-        const opText = ev.opserver_impacted
-          ? state.lang === "fr"
-            ? "OpServ IMPACTÉ"
-            : "OpServ DOWN"
-          : "OpServ OK";
+        const opPill = ev.opserver_impacted
+          ? `<span class="mini-pill mini-pill-danger">${
+              state.lang === "fr" ? "OpServ IMPACTÉ" : "OpServ DOWN"
+            }</span>`
+          : `<span class="mini-pill mini-pill-ok">OpServ OK</span>`;
         return `
           <article class="incident-item${ev.opserver_impacted ? " incident-critical" : ""}">
             <div class="incident-head">
               <span class="incident-step-pill">#${ev.step}</span>
-              <span class="incident-meta">Reward ${ev.step_reward.toFixed(2)} | Comp. ${
-          ev.compromised_hosts
-        } | ${opText}</span>
+              <div class="incident-meta">
+                <span>Reward ${ev.step_reward.toFixed(2)}</span>
+                <span>Comp. ${ev.compromised_hosts}</span>
+                ${opPill}
+              </div>
             </div>
             <div class="incident-line">
               <span><strong class="incident-actor-red">Red</strong> ${escapeHtml(redText)}</span>
@@ -1311,6 +1533,7 @@
     renderKpis(snap);
     renderTopology(snap);
     renderHostInspector(snap);
+    renderMiniFeed(snap);
 
     const refHist = snap.reference_baseline ? snap.reference_baseline.history : null;
     renderAreaChart({
@@ -1320,7 +1543,7 @@
       refHistory: refHist,
       valueKey: "cumulative_reward",
       yFixedMin: null,
-      yFixedMax: 10,
+      yFixedMax: 0,
       color: "#3b82f6",
       fillId: "gradRewardBlue",
       showImpactBands: false,
@@ -1503,7 +1726,7 @@
     if (key.includes("availability")) {
       return `${(Number(val) * 100).toFixed(1)}%`;
     }
-    if (key.includes("_frac_") || key.endsWith("_mean") && key.includes("restore_mean")) {
+    if (key.includes("_frac_") || (key.endsWith("_mean") && key.includes("restore_mean"))) {
       return Number(val).toFixed(2);
     }
     const num = Number(val);
@@ -1511,6 +1734,15 @@
       return num.toFixed(2);
     }
     return String(val);
+  }
+
+  function cellSemanticClass(row, key) {
+    if (!key.includes("availability")) return "";
+    const pct = Number(row[key]) * 100;
+    if (Number.isNaN(pct)) return "";
+    if (pct >= 98) return "cell-good";
+    if (pct >= 80) return "cell-warn";
+    return "cell-bad";
   }
 
   function renderBenchmarkResults() {
@@ -1525,17 +1757,36 @@
     } else {
       figGrid.innerHTML = res.figures
         .map(
-          (fig) => `
-            <article class="figure-card">
+          (fig, idx) => `
+            <article class="figure-card" data-fig-idx="${idx}" tabindex="0" role="button">
               <div class="figure-head">
-                <h4>${escapeHtml(fig.title)}</h4>
-                <p class="block-sub">${escapeHtml(fig.caption)}</p>
+                <div>
+                  <h4>${escapeHtml(fig.title)}</h4>
+                  <p class="block-sub">${escapeHtml(fig.caption)}</p>
+                </div>
+                <span class="mini-pill mini-pill-muted">${
+                  state.lang === "fr" ? "Agrandir" : "Zoom"
+                }</span>
               </div>
               <img src="${escapeHtml(fig.url)}" alt="${escapeHtml(fig.title)}" loading="lazy">
             </article>
           `
         )
         .join("");
+
+      figGrid.querySelectorAll(".figure-card").forEach((card) => {
+        const open = () => {
+          const idx = Number(card.getAttribute("data-fig-idx"));
+          if (res.figures[idx]) openFigureModal(res.figures[idx]);
+        };
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (evt) => {
+          if (evt.key === "Enter" || evt.key === " ") {
+            evt.preventDefault();
+            open();
+          }
+        });
+      });
     }
 
     const selectorRow = document.getElementById("tableSelectorRow");
@@ -1605,11 +1856,11 @@
       .map(
         (row) =>
           `<tr>${colsToShow
-            .map((col) =>
-              `<td>${escapeHtml(
-                state.showRawStats ? row[col.key] ?? "" : formatCuratedCell(row, col.key)
-              )}</td>`
-            )
+            .map((col) => {
+              const cls = state.showRawStats ? "" : cellSemanticClass(row, col.key);
+              const val = state.showRawStats ? row[col.key] ?? "" : formatCuratedCell(row, col.key);
+              return `<td class="${cls}">${escapeHtml(val)}</td>`;
+            })
             .join("")}</tr>`
       )
       .join("");
@@ -1619,20 +1870,28 @@
 
   function wireEvents() {
     document.querySelectorAll(".nav-pill").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const target = btn.getAttribute("data-tab");
-        document.querySelectorAll(".nav-pill").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-          panel.classList.toggle("active", panel.id === `tab-${target}`);
+      btn.addEventListener("click", () => {
+        switchMainTab(btn.getAttribute("data-tab"));
+      });
+    });
+
+    document.querySelectorAll(".sub-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchSubTab(btn.getAttribute("data-subtab"));
+      });
+    });
+
+    document.getElementById("openFullFeedBtn").addEventListener("click", () => {
+      switchSubTab("feed");
+    });
+
+    document.querySelectorAll("#feedFilterRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.feedFilter = btn.getAttribute("data-feed-filter") || "all";
+        document.querySelectorAll("#feedFilterRow .chip-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
         });
-        if (target === "results" && !state.results) {
-          try {
-            state.results = await apiGet("/api/results");
-            renderBenchmarkResults();
-          } catch (err) {
-            showError(err.message);
-          }
-        }
+        if (state.snapshot) renderIncidentFeed(state.snapshot);
       });
     });
 
@@ -1648,8 +1907,13 @@
     document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+    document.getElementById("closeFigureModalBtn").addEventListener("click", closeFigureModal);
+    document.getElementById("figureModalBackdrop").addEventListener("click", closeFigureModal);
     document.addEventListener("keydown", (evt) => {
-      if (evt.key === "Escape") closeDrawer();
+      if (evt.key === "Escape") {
+        closeDrawer();
+        closeFigureModal();
+      }
     });
 
     document.getElementById("showRefToggle").addEventListener("change", (evt) => {
@@ -1756,14 +2020,38 @@
   }
 
   async function init() {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get("lang");
+    const paramTheme = params.get("theme");
+    const savedLang = safeReadStorage("cybershield_lang");
+    const savedTheme = safeReadStorage("cybershield_theme");
+
+    state.lang = paramLang === "en" || paramLang === "fr" ? paramLang : savedLang === "en" ? "en" : "fr";
+    const initialTheme =
+      paramTheme === "light" || paramTheme === "dark"
+        ? paramTheme
+        : savedTheme === "light"
+        ? "light"
+        : "dark";
+
     wireEvents();
-    applyTheme("dark");
+    applyTheme(initialTheme);
+
     try {
       const [options, snapshot] = await Promise.all([apiGet("/api/options"), apiGet("/api/state")]);
       state.options = options;
       renderOptions();
       renderSnapshot(snapshot);
       applyTranslations();
+
+      const paramSub = params.get("subtab");
+      if (paramSub && ["network", "charts", "feed"].includes(paramSub)) {
+        switchSubTab(paramSub);
+      }
+      const paramTab = params.get("tab");
+      if (paramTab && ["live", "results", "reference"].includes(paramTab)) {
+        await switchMainTab(paramTab);
+      }
     } catch (err) {
       showError(`Erreur d'initialisation : ${err.message}`);
     }
